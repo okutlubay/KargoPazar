@@ -11,6 +11,15 @@ export const PLATFORM_COMPANY = Object.freeze({
   },
   /** One line address: "18 Mart Cad. Tekke Mah. Çardak Beldesi, Lapseki / Çanakkale / Türkiye" */
   addressLine: '18 Mart Cad. Tekke Mah. Çardak Beldesi, Lapseki / Çanakkale / Türkiye',
+  /** Office (R&D) address; the address above is the registered one (tax, invoices, legal texts). */
+  office: {
+    name: 'Çanakkale Teknopark',
+    line1: 'Teknopark Yerleşkesi, Sarıcaeli',
+    zip: '17100',
+    district: 'Çanakkale Merkez',
+    city: 'Çanakkale',
+  },
+  officeLine: 'Çanakkale Teknopark, Teknopark Yerleşkesi, Sarıcaeli, 17100 Çanakkale Merkez / Çanakkale / Türkiye',
   phone: '+90 532 557 74 64',
   email: 'info@fenece.com',
   taxOffice: 'Lapseki Malmüdürlüğü',

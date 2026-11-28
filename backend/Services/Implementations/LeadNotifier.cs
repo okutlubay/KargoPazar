@@ -29,9 +29,9 @@ public class LeadNotifier
         var host = _config["Smtp:Host"];
         var to = _config["Leads:NotifyTo"];
         var from = _config["Smtp:From"];
-        if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(to) || string.IsNullOrWhiteSpace(from))
+        if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(to) || string.IsNullOrWhiteSpace(from) || string.IsNullOrWhiteSpace(_config["Smtp:Username"]))
         {
-            _logger.LogWarning("New lead {LeadId} ({Topic}) but lead e-mail notification is not configured (Smtp:Host, Smtp:From, Leads:NotifyTo)", lead.Id, topic);
+            _logger.LogWarning("New lead {LeadId} ({Topic}) but lead e-mail notification is not configured (Smtp:Host, Smtp:Username, Smtp:From, Leads:NotifyTo)", lead.Id, topic);
             return;
         }
         _ = Task.Run(async () =>

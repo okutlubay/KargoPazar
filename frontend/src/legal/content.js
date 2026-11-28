@@ -1,11 +1,11 @@
 // Legal texts (TR / EN) shared by the landing LegalModal and the standalone legal pages
-// (/gizlilik/, /kvkk/, /kullanim-sartlari/, /cerez-politikasi/). Exposed to the landing
+// (/gizlilik/, /kvkk/, /kullanim-sartlari/, /cerez-politikasi/, /veri-isleme-sozlesmesi/). Exposed to the landing
 // strings as `t.legal` (src/i18n.js).
 //
 // body items: a string is a paragraph, { h } a sub heading, { ul: [...] } a bullet list.
 import { PLATFORM_COMPANY as CO } from '../shared/company.js'
 
-export const LEGAL_DOCS = ['privacy', 'terms', 'kvkk', 'cookies']
+export const LEGAL_DOCS = ['privacy', 'terms', 'kvkk', 'cookies', 'dpa']
 
 /** Last revision of every legal text (shown as "Son güncelleme"). */
 export const LEGAL_UPDATED = new Date(2026, 10, 27)
@@ -18,6 +18,7 @@ export const LEGAL_PATHS = {
   kvkk: '/kvkk/',
   terms: '/kullanim-sartlari/',
   cookies: '/cerez-politikasi/',
+  dpa: '/veri-isleme-sozlesmesi/',
 }
 
 const controllerTr = `${CO.legalName} (“Şirket”), ${CO.addressLine}. Vergi Dairesi: ${CO.taxOffice} · VKN: ${CO.taxId} · Tel: ${CO.phone} · E-posta: ${CO.email}.`
@@ -25,7 +26,7 @@ const controllerEn = `${CO.legalName} (the “Company”), ${CO.addressLine}. Ta
 
 const tr = {
   updated: 'Son güncelleme: {date}',
-  names: { privacy: 'Gizlilik', terms: 'Şartlar', kvkk: 'KVKK', cookies: 'Çerezler' },
+  names: { privacy: 'Gizlilik', terms: 'Şartlar', kvkk: 'KVKK', cookies: 'Çerezler', dpa: 'Veri İşleme' },
   back: 'Ana sayfaya dön',
   others: 'Diğer yasal metinler',
   privacy: {
@@ -61,6 +62,7 @@ const tr = {
       '6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) md. 10 uyarınca, kişisel verilerinizin veri sorumlusu sıfatıyla nasıl işlendiğini aşağıda açıklıyoruz.',
       { h: '1. Veri sorumlusu' },
       controllerTr,
+      'Satıcıların gönderi için girdiği veya mağazalarından aktarılan alıcı verileri bakımından veri sorumlusu ilgili satıcıdır; KargoPazar bu verileri satıcı adına, Veri İşleme Sözleşmesi çerçevesinde veri işleyen olarak işler. Alıcılar haklarını öncelikle satıcıya karşı kullanır; bize ulaşan başvurular satıcıya iletilir.',
       { h: '2. İşlenen kişisel veriler' },
       { ul: [
         'Kimlik ve iletişim: ad soyad, e-posta, telefon, şirket veya mağaza adı.',
@@ -111,9 +113,9 @@ const tr = {
     body: [
       `Bu şartlar, ${CO.legalName} (“KargoPazar”) tarafından sunulan KargoPazar web sitesi ve paneli ile gönderi hizmetlerinin kullanımını düzenler. Paneli kullanarak bu şartları kabul etmiş olursunuz.`,
       { h: '1. Hizmet' },
-      "KargoPazar, Türkiye'den ABD'ye satış yapan e-ticaret satıcılarına; Türkiye'den ABD'ye hava kargo, ABD gümrük işlemleri, New Jersey ve Los Angeles merkezleri ve ABD içi taşıyıcılarla alıcıya teslimat için bir panel ve API sunar. Hizmet ticari faaliyet kapsamında satıcılara yöneliktir. Sitedeki canlı demo örnek verilerle çalışır, tüm ziyaretçilerce paylaşılır ve gerçek gönderi oluşturmaz; demoya gerçek kişisel veri girmeyin.",
+      "KargoPazar, Türkiye'den ABD'ye satış yapan e-ticaret satıcılarına; Türkiye'den ABD'ye hava kargo, ABD gümrük işlemleri, New Jersey ve Los Angeles merkezleri ve ABD içi taşıyıcılarla alıcıya teslimat için bir panel ve API sunar. Hizmet ticari faaliyet kapsamında satıcılara yöneliktir. Sitedeki canlı demo örnek verilerle çalışır ve gerçek gönderi oluşturmaz. Her demo girişi ziyaretçiye özel bir oturum açar; oturumda yapılan değişiklikler başka ziyaretçilere görünmez ve 24 saat sonra silinir. Demoya gerçek kişisel veri girmeyin.",
       { h: '2. Hesap' },
-      'Şu an kendi kendine kayıt yoktur: erken erişim talebinizin ardından hesabınızı ekibimiz açar. Hesap bilgilerinizin doğruluğundan ve kullanıcı adı, şifre ve API anahtarlarınızın gizliliğinden siz sorumlusunuz; hesabınız üzerinden yapılan işlemler size aittir.',
+      'Şu an kendi kendine kayıt yoktur: erken erişim talebinizin ardından hesabınızı ekibimiz açar. Hesap bilgilerinizin doğruluğundan ve kullanıcı adı, şifre ve API anahtarlarınızın gizliliğinden siz sorumlusunuz; hesabınız üzerinden yapılan işlemler size aittir. Alıcılarınızın kişisel verilerinin işlenmesi bu şartların eki olan Veri İşleme Sözleşmesi\'ne tabidir.',
       { h: '3. Ön ödemeli cüzdan ve iadeler' },
       'Etiket, taşıma, gümrük ve ek hizmet ücretleri ön ödemeli cüzdan bakiyenizden düşülür. Taşıyıcının ölçtüğü ağırlık veya boyut beyandan farklıysa ya da taşıyıcı sonradan ek ücret (adres düzeltme, konut teslimatı gibi) yansıtırsa fark cüzdandan tahsil edilir. Kullanılmamış etiketlerin iptali taşıyıcının iptal kurallarına göre iade edilir. Hesabın kapatılması hâlinde, borçlar ve kesinleşmemiş taşıyıcı ücretleri düşüldükten sonra kalan bakiye talebiniz üzerine iade edilir.',
       { h: '4. Kayıp, hasar ve gecikme' },
@@ -148,14 +150,56 @@ const tr = {
       { h: 'Üçüncü taraf içerik' },
       "Yazı tipleri Google Fonts üzerinden yüklenir; bu istek sırasında tarayıcınız IP adresinizi Google'a iletir. Google Fonts bu istek için çerez yerleştirmez.",
       { h: 'Kontrol' },
-      'Tarayıcı ayarlarından site verilerini dilediğiniz zaman silebilirsiniz; bu durumda tercihleriniz sıfırlanır ve panel oturumunuz kapanır. Demo panel verileri sunucuda saklanır ve tüm demo ziyaretçileri tarafından paylaşılır.',
+      'Tarayıcı ayarlarından site verilerini dilediğiniz zaman silebilirsiniz; bu durumda tercihleriniz sıfırlanır ve panel oturumunuz kapanır. Demo oturumunda yaptığınız değişiklikler sunucuda size özel saklanır ve 24 saat sonra silinir.',
+    ],
+  },
+  dpa: {
+    title: 'Veri İşleme Sözleşmesi',
+    description: 'KargoPazar veri işleme sözleşmesi: satıcının alıcı verilerini KargoPazar\'ın veri işleyen olarak hangi amaçla ve hangi güvencelerle işlediği; alt işleyenler, yurt dışına aktarım, ihlal bildirimi, silme ve Amazon veri koruma kuralları.',
+    body: [
+      `Bu sözleşme Kullanım Şartları'nın ekidir. KargoPazar'da hesabı açılan satıcı (“Satıcı”, veri sorumlusu) ile ${CO.legalName} (“KargoPazar”, veri işleyen) arasında hesabın açılmasıyla yürürlüğe girer ve 6698 sayılı Kanun (“KVKK”) md. 12 kapsamındaki yükümlülükleri ve tarafların rollerini düzenler.`,
+      { h: '1. Konu, kapsam ve süre' },
+      { ul: [
+        'Konu: Satıcının ABD\'deki alıcılarına yapacağı gönderiler için etiket oluşturma, adres doğrulama, gümrük beyanı, taşıma, takip bildirimi ve iade işlemleri.',
+        'Veri kategorileri: alıcının adı, teslimat adresi, telefonu ve e-postası; sipariş numarası ve içeriği, ürün tanımı, GTİP/HS kodu ve değeri; takip kayıtları.',
+        'İlgili kişiler: Satıcının alıcıları ve gönderide adı geçen diğer kişiler.',
+        'Süre: Hesap açık kaldığı sürece ve aşağıdaki silme hükmü tamamlanana kadar.',
+      ] },
+      { h: '2. Talimata bağlılık' },
+      'KargoPazar alıcı verilerini yalnızca Satıcının talimatıyla ve yukarıdaki amaçlarla işler. Satıcının panelde veya API üzerinden yaptığı işlemler talimat sayılır. KargoPazar alıcı verilerini kendi pazarlama amaçları için kullanmaz, satmaz ve başka satıcılarla paylaşmaz. Bir talimatın mevzuata aykırı olduğunu düşünürse Satıcıyı bilgilendirir.',
+      { h: '3. Satıcının yükümlülükleri' },
+      'Alıcılara KVKK md. 10 kapsamındaki aydınlatmayı yapmak, verileri hukuka uygun olarak toplamak ve KargoPazar\'a aktarmak Satıcının sorumluluğundadır. Gönderi için gerekli olmayan veriler (ör. kimlik numarası, sağlık bilgisi) ürün tanımına veya notlara yazılmamalıdır.',
+      { h: '4. Gizlilik ve güvenlik' },
+      { ul: [
+        'Alıcı verilerine yalnızca işi gereği erişmesi gereken ve gizlilik yükümlülüğü altındaki çalışanlar erişir.',
+        'Bağlantılar TLS ile şifrelenir; veritabanı ve yedekler depolamada şifreli tutulur. Erişim rol bazlı yetkilerle sınırlandırılır ve işlemler kayıt altına alınır.',
+        'Her satıcının verisi diğer satıcıların verisinden mantıksal olarak ayrılır.',
+      ] },
+      { h: '5. Alt işleyenler ve alıcılar' },
+      'KargoPazar barındırma ve altyapı için Amazon Web Services\'i (ABD, us-east-1) alt işleyen olarak kullanır. Gönderiyi taşıyan taşıyıcılar, gümrük müşavirleri, gümrük idareleri ve mağazanızı eşlediğiniz pazaryerleri verileri kendi yükümlülükleri kapsamında işler. Yeni bir alt işleyen eklenmeden önce Satıcıya panelden veya e-postayla bildirim yapılır; Satıcı haklı bir gerekçeyle itiraz edebilir.',
+      { h: '6. Yurt dışına aktarım' },
+      'Gönderilerin varış ülkesi ABD olduğundan alıcı verileri ABD\'de işlenir. Aktarım KVKK md. 9 kapsamında yapılır; gerektiğinde Kişisel Verileri Koruma Kurulu\'nun ilan ettiği standart sözleşme kullanılır. Satıcı talep ederse taraflar standart sözleşmeyi ayrıca imzalar.',
+      { h: '7. İlgili kişi başvuruları' },
+      'KargoPazar\'a bir alıcıdan başvuru ulaşırsa başvuru gecikmeden Satıcıya iletilir. Satıcının başvuruları yanıtlayabilmesi için gereken veriler panelden veya talep üzerine sağlanır.',
+      { h: '8. Veri ihlali' },
+      'KargoPazar alıcı verilerini etkileyen bir ihlali öğrendiğinde Satıcıyı gecikmeksizin ve en geç 24 saat içinde bilgilendirir. Bildirimde ihlalin niteliğini, etkilenen veri ve kişi sayısını ve alınan önlemleri paylaşır. Kurul\'a ve ilgili kişilere bildirim yapmak veri sorumlusu olarak Satıcının yükümlülüğüdür; KargoPazar bu bildirimlerin hazırlanmasına yardım eder.',
+      { h: '9. Silme ve iade' },
+      'Hesap kapandıktan sonra Satıcı talep ederse alıcı verileri dışa aktarılarak teslim edilir. Veriler 30 gün içinde silinir veya anonim hâle getirilir. Vergi ve ticaret mevzuatı gereği saklanması zorunlu kayıtlar (fatura ve gümrük beyanları) yasal süre boyunca erişimi kısıtlanarak saklanır ve süre sonunda silinir.',
+      { h: '10. Amazon siparişleri' },
+      'Satıcı Amazon mağazasını bağladığında, Amazon\'dan alınan alıcı verileri ayrıca Amazon Selling Partner API Veri Koruma Politikası\'na (Data Protection Policy) tabidir. Bu veriler yalnızca siparişin gönderilmesi ile vergi ve fatura işlemleri için kullanılır. Yasal saklama zorunluluğu olan kayıtlar dışında, siparişin teslim edilmesinden itibaren en geç 30 gün içinde silinir veya anonim hâle getirilir. Bu verileri etkileyen bir güvenlik olayı Amazon\'a politikada belirtilen süre içinde (24 saat) bildirilir.',
+      { h: '11. Denetim' },
+      'Satıcı bu sözleşmeye uyumu gösteren bilgi ve belgeleri yazılı olarak isteyebilir. Yerinde denetim yılda bir kez yapılabilir; makul süre önceden bildirilir, iş saatlerinde yapılır ve gizlilik yükümlülüğüne uyulur.',
+      { h: '12. Diğer' },
+      'Bu sözleşme ile Kullanım Şartları arasında kişisel verilere ilişkin konularda çelişki olursa bu sözleşme uygulanır. Sorumluluk ve uygulanacak hukuk konusunda Kullanım Şartları geçerlidir.',
+      { h: 'Veri işleyen' },
+      controllerTr,
     ],
   },
 }
 
 const en = {
   updated: 'Last updated: {date}',
-  names: { privacy: 'Privacy', terms: 'Terms', kvkk: 'KVKK', cookies: 'Cookies' },
+  names: { privacy: 'Privacy', terms: 'Terms', kvkk: 'KVKK', cookies: 'Cookies', dpa: 'Data Processing' },
   back: 'Back to home',
   others: 'Other legal texts',
   privacy: {
@@ -191,6 +235,7 @@ const en = {
       'Under Article 10 of the Turkish Personal Data Protection Law No. 6698 (“KVKK”), we explain below how your personal data is processed by us as data controller.',
       { h: '1. Data controller' },
       controllerEn,
+      'For recipient data entered by sellers or imported from their stores, the seller is the data controller; KargoPazar processes that data on the seller\'s behalf as data processor under the Data Processing Agreement. Recipients exercise their rights primarily against the seller; requests that reach us are forwarded to the seller.',
       { h: '2. Personal data processed' },
       { ul: [
         'Identity and contact: full name, email, phone, company or store name.',
@@ -241,9 +286,9 @@ const en = {
     body: [
       `These terms govern the use of the KargoPazar website, panel and shipping services provided by ${CO.legalName} (“KargoPazar”). By using the panel you accept these terms.`,
       { h: '1. Service' },
-      'KargoPazar offers e-commerce sellers selling from Türkiye to the US a panel and API for air freight from Türkiye to the US, US customs, the New Jersey and Los Angeles hubs and last-mile delivery with US carriers. The service is aimed at sellers acting in a commercial capacity. The live demo on the site runs on sample data, is shared by all visitors and creates no real shipments; do not enter real personal data in the demo.',
+      'KargoPazar offers e-commerce sellers selling from Türkiye to the US a panel and API for air freight from Türkiye to the US, US customs, the New Jersey and Los Angeles hubs and last-mile delivery with US carriers. The service is aimed at sellers acting in a commercial capacity. The live demo on the site runs on sample data and creates no real shipments. Each demo sign-in opens a private session for that visitor; changes made in it are not visible to other visitors and are deleted after 24 hours. Do not enter real personal data in the demo.',
       { h: '2. Account' },
-      'There is no self-serve signup yet: after your early access request, our team opens your account. You are responsible for the accuracy of your account details and for keeping your username, password and API keys confidential; actions taken through your account are yours.',
+      'There is no self-serve signup yet: after your early access request, our team opens your account. You are responsible for the accuracy of your account details and for keeping your username, password and API keys confidential; actions taken through your account are yours. The processing of your recipients\' personal data is governed by the Data Processing Agreement annexed to these terms.',
       { h: '3. Prepaid wallet and refunds' },
       'Label, transport, customs and add-on fees are charged to your prepaid wallet balance. If the carrier measures a different weight or size than declared, or later bills a surcharge (such as address correction or residential delivery), the difference is charged to the wallet. Voided unused labels are refunded according to the carrier\'s void rules. When an account is closed, the remaining balance is refunded on request after deducting amounts owed and pending carrier charges.',
       { h: '4. Loss, damage and delay' },
@@ -278,7 +323,49 @@ const en = {
       { h: 'Third-party content' },
       'Fonts load from Google Fonts; your browser sends your IP address to Google with that request. Google Fonts does not set cookies in this context.',
       { h: 'Control' },
-      'You can delete site data from your browser settings at any time; your preferences are then reset and you are signed out of the panel. The demo panel data is stored on the server and shared by every demo visitor.',
+      'You can delete site data from your browser settings at any time; your preferences are then reset and you are signed out of the panel. Changes you make in a demo session are stored on the server for you only and deleted after 24 hours.',
+    ],
+  },
+  dpa: {
+    title: 'Data Processing Agreement',
+    description: 'KargoPazar data processing agreement: how KargoPazar processes sellers\' recipient data as processor and with which safeguards; sub-processors, transfers abroad, breach notification, deletion and Amazon data protection rules.',
+    body: [
+      `This agreement is an annex to the Terms of Use. It takes effect when an account is opened, between the seller holding a KargoPazar account (the “Seller”, data controller) and ${CO.legalName} (“KargoPazar”, data processor), and sets out the parties' roles and the obligations under Article 12 of Turkish Law No. 6698 (“KVKK”).`,
+      { h: '1. Subject, scope and term' },
+      { ul: [
+        'Subject: creating labels, address validation, customs declarations, transport, tracking notifications and returns for the Seller\'s shipments to recipients in the US.',
+        'Data categories: recipient name, delivery address, phone and email; order number and contents, product description, HS code and value; tracking records.',
+        'Data subjects: the Seller\'s recipients and other persons named in a shipment.',
+        'Term: for as long as the account is open and until the deletion clause below is completed.',
+      ] },
+      { h: '2. Instructions' },
+      'KargoPazar processes recipient data only on the Seller\'s instructions and for the purposes above. Actions the Seller takes in the panel or through the API count as instructions. KargoPazar does not use recipient data for its own marketing, does not sell it and does not share it with other sellers. It informs the Seller if it believes an instruction breaches the law.',
+      { h: '3. Seller obligations' },
+      'The Seller is responsible for informing recipients under KVKK Article 10 and for collecting data and passing it to KargoPazar lawfully. Data not needed for the shipment (e.g. ID numbers, health data) should not be entered in product descriptions or notes.',
+      { h: '4. Confidentiality and security' },
+      { ul: [
+        'Only staff who need recipient data for their work and who are bound by confidentiality have access to it.',
+        'Connections are encrypted with TLS; the database and backups are encrypted at rest. Access is limited by role-based permissions and actions are logged.',
+        'Each seller\'s data is logically separated from other sellers\' data.',
+      ] },
+      { h: '5. Sub-processors and recipients' },
+      'KargoPazar uses Amazon Web Services (USA, us-east-1) as sub-processor for hosting and infrastructure. Carriers moving the shipment, customs brokers, customs authorities and the marketplaces you link your store from process data under their own obligations. Before a new sub-processor is added, the Seller is notified in the panel or by email and may object on reasonable grounds.',
+      { h: '6. Transfers abroad' },
+      'As shipments are destined for the US, recipient data is processed in the US. Transfers are made under KVKK Article 9; where required, the standard contract published by the Personal Data Protection Board is used. On the Seller\'s request the parties also sign the standard contract separately.',
+      { h: '7. Data subject requests' },
+      'If a request from a recipient reaches KargoPazar, it is forwarded to the Seller without delay. The data the Seller needs to answer requests is provided through the panel or on request.',
+      { h: '8. Data breach' },
+      'When KargoPazar becomes aware of a breach affecting recipient data, it informs the Seller without undue delay and within 24 hours at the latest, stating the nature of the breach, the data and number of persons affected and the measures taken. Notifying the Board and data subjects is the Seller\'s obligation as data controller; KargoPazar helps prepare those notifications.',
+      { h: '9. Deletion and return' },
+      'After the account is closed, recipient data is exported and handed over if the Seller requests it. The data is deleted or anonymised within 30 days. Records that tax and commercial law require to be kept (invoices and customs declarations) are retained with restricted access for the legal period and then deleted.',
+      { h: '10. Amazon orders' },
+      'When the Seller links an Amazon store, recipient data received from Amazon is also subject to the Amazon Selling Partner API Data Protection Policy. That data is used only to ship the order and for tax and invoicing. Except for records subject to a legal retention obligation, it is deleted or anonymised within 30 days after the order is delivered. A security incident affecting that data is reported to Amazon within the period set in the policy (24 hours).',
+      { h: '11. Audit' },
+      'The Seller may request in writing information and documents showing compliance with this agreement. An on-site audit may take place once a year, with reasonable prior notice, during business hours and subject to confidentiality.',
+      { h: '12. Other' },
+      'If this agreement conflicts with the Terms of Use on matters of personal data, this agreement prevails. Liability and governing law follow the Terms of Use.',
+      { h: 'Data processor' },
+      controllerEn,
     ],
   },
 }

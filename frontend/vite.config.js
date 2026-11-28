@@ -21,6 +21,7 @@ export default defineConfig({
         kvkk: resolve(__dirname, 'kvkk/index.html'),
         kullanimSartlari: resolve(__dirname, 'kullanim-sartlari/index.html'),
         cerezPolitikasi: resolve(__dirname, 'cerez-politikasi/index.html'),
+        veriIslemeSozlesmesi: resolve(__dirname, 'veri-isleme-sozlesmesi/index.html'),
       },
     },
   },

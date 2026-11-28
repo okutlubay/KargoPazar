@@ -13,6 +13,7 @@ const buildDate = typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : '-'
 const platformRows = computed(() => [
   [t('about.legalName'), CO.legalName],
   [t('about.address'), CO.addressLine],
+  [t('about.office'), CO.officeLine],
   [t('about.phone'), CO.phone],
   [t('about.email'), CO.email],
   [t('about.taxOffice'), CO.taxOffice],

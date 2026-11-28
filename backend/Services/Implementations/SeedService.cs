@@ -80,8 +80,35 @@ public class SeedService : ISeedService
         return result;
     }
 
+    // Former built-in default passwords of the admin and workspace accounts. They are in the git
+    // history, so an account still using one gets the configured password at startup.
+    private static readonly string[] LeakedPasswords = { "Istanbul34$", "Fenece#26" };
+    private static int _rotationDone;
+
+    /// <summary>
+    /// Once per process: the platform admin and workspace accounts whose password is still a former
+    /// default get the configured Seed:AdminPassword / Seed:WorkspacePassword. Passwords changed in
+    /// the panel are left alone.
+    /// </summary>
+    private async Task RotateLeakedPasswordsAsync(CancellationToken ct)
+    {
+        if (Interlocked.Exchange(ref _rotationDone, 1) == 1) return;
+        foreach (var (id, password) in new[] { (PlatformAdmin.UserId, _adminPassword), (WorkspaceAccount.UserId, _workspacePassword) })
+        {
+            if (password is null) continue;
+            var user = await _db.Users.FirstOrDefaultAsync(u => u.Id == id, ct);
+            if (user?.PasswordHash is null) continue;
+            if (!LeakedPasswords.Any(p => BCrypt.Net.BCrypt.Verify(p, user.PasswordHash))) continue;
+            user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(password, workFactor: 11);
+            await _db.SaveChangesAsync(ct);
+            _logger.LogWarning("Account {UserId} still used a former default password: replaced with the configured one", id);
+        }
+        _db.ChangeTracker.Clear();
+    }
+
     public async Task EnsureSeededAsync(CancellationToken ct = default)
     {
+        await RotateLeakedPasswordsAsync(ct);
         if (await DemoUserExistsAsync(ct) && (_adminPassword is null || await PlatformAdminExistsAsync(ct))
             && (_workspacePassword is null || await WorkspaceAccountExistsAsync(ct))
             && !await WorkspaceOriginPointsMissingAsync(ct) && !await WorkspaceProductsMissingAsync(ct) && !NeedsReseed(await StoredSeedVersionAsync(ct))) return;

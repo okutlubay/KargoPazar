@@ -267,6 +267,20 @@ using (var db = NewDb(conn))
     await Services(conn).Auth.ChangePasswordAsync(w, new ChangePasswordRequest("NewPass123!", WsPassword));
 }
 
+// accounts still on a former built-in default password get the configured one at startup
+{
+    using (var db = NewDb(conn))
+    {
+        var ws = await db.Users.SingleAsync(u => u.Id == WorkspaceAccount.UserId);
+        ws.PasswordHash = BCrypt.Net.BCrypt.HashPassword("Fenece#26", workFactor: 4);
+        await db.SaveChangesAsync();
+    }
+    typeof(SeedService).GetField("_rotationDone", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!.SetValue(null, 0);
+    await Services(conn).Seed.EnsureSeededAsync();
+    await Expect("leaked default password replaced", ErrorCodes.InvalidCredentials, () => Services(conn).Auth.LoginAsync(new LoginRequest(WorkspaceAccount.Username, "Fenece#26")));
+    Check("configured password works after rotation", (await Services(conn).Auth.LoginAsync(new LoginRequest(WorkspaceAccount.Username, WsPassword))).Token.Length > 20);
+}
+
 // demo sessions: each demo sign-in gets a private, copy-on-write view of the demo data
 {
     string SessionId(LoginResult r) => JsonDocument.Parse(r.UserJson).RootElement.GetProperty("id").GetString()!;

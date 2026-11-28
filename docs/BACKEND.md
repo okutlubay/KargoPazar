@@ -65,6 +65,8 @@ Tüm yanıtlar JSON, camelCase. Hatalar: `{ "code": "SNAKE_OR_UPPER_CODE", "mess
 
 ## Ortam değişkenleri (App Runner)
 
+Seed şifreleri ve SMTP / talep bildirimi ayarları `backend/appsettings.json` içinde tutulur (repo özel). App Runner'da aynı adla tanımlanan bir env değişkeni dosyadaki değeri ezer.
+
 | Değişken | Örnek |
 |---|---|
 | `ConnectionStrings__Default` | `Server=<rds-endpoint>;Port=3306;Database=kargopazar;User=kargopazar_app;Password=<şifre>;SslMode=Required;` |
@@ -75,8 +77,8 @@ Tüm yanıtlar JSON, camelCase. Hatalar: `{ "code": "SNAKE_OR_UPPER_CODE", "mess
 | `Db__ServerVersion` (isteğe bağlı) | `8.0.36-mysql` (AutoDetect yerine; açılışta DB'ye bağlanmaz) |
 | `Jwt__ExpiryHours` (isteğe bağlı) | `12` |
 | `Seed__TimeZone` (isteğe bağlı) | `Europe/Istanbul`: göreli seed tarihlerinin çevrildiği saat dilimi |
-| `Seed__WorkspacePassword` | Değerlendirme hesabının (`fatmanur`) ilk oluşturulurken alacağı şifre (yoksa hesap oluşturulmaz) |
-| `Seed__AdminPassword` | Platform yöneticisinin (`admin`) ilk oluşturulurken alacağı şifre (yoksa hesap oluşturulmaz) |
+| `Seed__WorkspacePassword` | Değerlendirme hesabının (`fatmanur`) ilk oluşturulurken alacağı şifre (yoksa hesap oluşturulmaz). Hesap hâlâ eski yerleşik şifreyi kullanıyorsa açılışta bu şifreye çevrilir; panelden değiştirilmiş şifreye dokunulmaz |
+| `Seed__AdminPassword` | Platform yöneticisinin (`admin`) şifresi, aynı kurallarla |
 | `Smtp__Host` / `Smtp__Port` | Talep bildirimi için SMTP (ör. `email-smtp.us-east-1.amazonaws.com` / `587`) |
 | `Smtp__Username` / `Smtp__Password` / `Smtp__From` | SES SMTP kimlik bilgileri ve gönderen adres (ör. `bildirim@kargopazar.com`) |
 | `Leads__NotifyTo` | Talep bildiriminin gideceği adres(ler), virgülle ayrılmış |

@@ -11,7 +11,7 @@ Denetim raporu (Atakan & Co, Kasım 2026) sonrası ertelenen işler.
 
 ## Kod (sonra karar verilecek)
 
-- Fiyat hesabını sunucuya taşıyın (rate engine'i C#'a geçirin). Plan marjları ve taşıyıcı indirimleri hâlâ tarayıcı paketinde.
+- **Panelde fiyatı sunucuda hesaplayın.** Landing tamam: 29 Kasım 2026'dan beri fiyatlar `POST /api/public/quote` ile sunucuda hesaplanıyor. Panelde ise iş mantığı hâlâ tarayıcıda çalışıyor (gönderi oluşturma ve cüzdandan düşme dahil). Tarife kartları (`rate_cards`, taşıyıcı maliyet tabloları) üç yoldan açık: `/app/` JS paketi (`shared/carriers.js` ve `rate_cards` seed parçası), giriş yapan her kullanıcıya giden `/api/state` yanıtı ve herkese açık demo girişi. Kapatmak için panelin fiyat, gönderi ve cüzdan işlemlerini sunucu uçlarına taşımak gerekiyor (büyük iş).
 - SSG / prerender, anahtar kelime sayfaları, `/en/` + hreflang, blog.
 - HS kodu aramasını sunucuya taşıyın (hs6 paketi 888 KB); yazı tiplerini kendi sunucumuzdan sunun.
 - Panelde talepleri (`leads`) listeleyen bir yönetim ekranı ekleyin.

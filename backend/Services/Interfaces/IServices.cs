@@ -56,6 +56,8 @@ public interface ISeedService
 public interface IPublicService
 {
     Task<string> GetPricingConfigJsonAsync();
+    /// <summary>Sell price quotes for the landing calculator (tariff inputs stay on the server).</summary>
+    Task<object> QuoteAsync(QuoteRequest request);
     Task<string> TrackJsonAsync(string? query);
     Task<long> CreateLeadAsync(JsonElement payload, string? ip, string? userAgent);
 }

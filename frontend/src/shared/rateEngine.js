@@ -76,22 +76,19 @@
  * All money values are rounded to 2 decimals.
  */
 
+import { zoneFor, zoneGroup, round2 } from './zones.js'
 import {
   CARRIERS,
-  ZONE_TABLE,
-  ZONE_OVERRIDES,
   PLATFORM_RATES,
   FIRST_MILE_TARIFF,
   findCarrier,
   findService,
 } from './carriers.js'
 
+export { zoneFor, zoneGroup, round2 }
+
 export const DIM_DIVISOR = 139
 const LB_PER_KG = 2.20462
-
-export function round2(n) {
-  return Math.round((Number(n) + Number.EPSILON) * 100) / 100
-}
 
 function round4(n) {
   return Math.round((Number(n) + Number.EPSILON) * 10000) / 10000
@@ -118,28 +115,6 @@ export function toDate(value, refDate) {
     return base
   }
   return null
-}
-
-export function zoneFor(hub, toZip, zoneTable = ZONE_TABLE) {
-  const digits = String(toZip || '').replace(/\D/g, '')
-  if (!digits) return 5
-  const table = zoneTable[hub] || ZONE_TABLE[hub]
-  if (!table) return 5
-  const zip3 = digits.length >= 3 ? parseInt(digits.slice(0, 3), 10) : null
-  if (zip3 != null) {
-    for (const o of ZONE_OVERRIDES) {
-      if ((!o.hub || o.hub === hub) && zip3 >= o.from && zip3 <= o.to) return o.zone
-    }
-  }
-  const z = table[parseInt(digits[0], 10)]
-  return z == null ? 5 : z
-}
-
-export function zoneGroup(zone) {
-  if (typeof zone === 'string') return zone
-  if (zone <= 4) return 'near'
-  if (zone <= 6) return 'mid'
-  return 'far'
 }
 
 export function laneKey(hub, carrierCode, serviceCode, zoneOrGroup) {

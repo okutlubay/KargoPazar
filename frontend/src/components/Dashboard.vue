@@ -53,9 +53,18 @@ const account = computed(() => {
   return { plan: (u.company && u.company.plan) || 'enterprise', customerId: u.customerId || null }
 })
 
-const shipments = computed(() => SHIPMENT_ROWS.map((r) => {
-  const quotes = pricing.quoteDomestic({ hub: r.hub, zip: r.zip, state: r.state, pkg: { lengthIn: 10, widthIn: 8, heightIn: 4, weightLb: r.w }, ...account.value })
-  const q = quotes.find((x) => x.key === r.key)
+// Sell prices from the server (POST /api/public/quote), one request per sample row.
+const rowQuotes = ref({})
+watch([() => pricing.data.value, () => account.value.plan], () => {
+  SHIPMENT_ROWS.forEach((r, i) => {
+    pricing.quoteDomestic({ hubs: [r.hub], zip: r.zip, state: r.state, pkg: { lengthIn: 10, widthIn: 8, heightIn: 4, weightLb: r.w }, plan: account.value.plan })
+      .then((res) => { rowQuotes.value = { ...rowQuotes.value, [i]: res[r.hub] || [] } })
+      .catch(() => { /* API unreachable: the amount column shows "-" */ })
+  })
+}, { immediate: true })
+
+const shipments = computed(() => SHIPMENT_ROWS.map((r, i) => {
+  const q = (rowQuotes.value[i] || []).find((x) => x.key === r.key)
   return { ...r, carrier: q ? q.serviceName : r.key, amount: q ? q.total : null }
 }))
 

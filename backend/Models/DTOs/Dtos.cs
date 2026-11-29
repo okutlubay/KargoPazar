@@ -31,3 +31,14 @@ public record BatchResult(int Applied);
 public record LeadCreated(long Id);
 
 public record ErrorResponse(string Code, string Message);
+
+// ── Public quotes ───────────────────────────────────────────────────────────
+
+public record QuotePackage(double LengthIn, double WidthIn, double HeightIn, double WeightLb);
+
+/// <summary>
+/// POST /api/public/quote. mode "domestic": rate shop from the given US hubs (NJ01 / LA01).
+/// mode "firstMile": from an origin country (TR, GB, DE ...) to the ZIP via each US hub.
+/// plan: starter (default) | professional | enterprise.
+/// </summary>
+public record QuoteRequest(string? Mode, string[]? Hubs, string? Origin, string? Zip, string? State, QuotePackage? Pkg, string? Plan);

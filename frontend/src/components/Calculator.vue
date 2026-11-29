@@ -137,9 +137,43 @@ watch([origin, zip, weight, dims, speed], () => {
 onUnmounted(() => clearTimeout(busyTimer))
 
 // --- domestic quotes ------------------------------------------------------
+// Prices come from the server (POST /api/public/quote, see App.vue): fetched when the inputs change.
+const loading = ref(false)
+const quoteError = ref(false)
+const domesticByHub = ref({})
+const fmServer = ref(null)
+let reqSeq = 0
+async function fetchQuotes() {
+  const seq = ++reqSeq
+  if (!valid.value) { loading.value = false; return }
+  loading.value = true
+  quoteError.value = false
+  try {
+    const req = { zip: zipInfo.value.zip, state: zipInfo.value.state, pkg: pkg.value }
+    if (isFirstMile.value) {
+      const r = await pricing.quoteFirstMile({ ...req, origin: fmCode.value })
+      if (seq === reqSeq) fmServer.value = r
+    } else {
+      const r = await pricing.quoteDomestic({ ...req, hubs: [origin.value] })
+      if (seq === reqSeq) domesticByHub.value = r
+    }
+  } catch {
+    if (seq === reqSeq) quoteError.value = true
+  } finally {
+    if (seq === reqSeq) loading.value = false
+  }
+}
+let fetchTimer = null
+watch([valid, origin, () => zipInfo.value.zip, () => zipInfo.value.state, pkg, () => pricing.data.value], () => {
+  clearTimeout(fetchTimer)
+  fetchTimer = setTimeout(fetchQuotes, 200)
+}, { deep: true, immediate: true })
+onUnmounted(() => clearTimeout(fetchTimer))
+const showBusy = computed(() => busy.value || loading.value)
+
 const allQuotes = computed(() => {
   if (!valid.value || isFirstMile.value) return []
-  return pricing.quoteDomestic({ hub: origin.value, zip: zipInfo.value.zip, state: zipInfo.value.state, pkg: pkg.value })
+  return domesticByHub.value[origin.value] || []
 })
 const quotes = computed(() => allQuotes.value.filter((q) => q.level === speed.value))
 const ranked = computed(() => pricing.rankQuotes(quotes.value))
@@ -172,10 +206,11 @@ const hubSuggestion = computed(() => {
 })
 
 // --- first mile -----------------------------------------------------------
-const fmQuote = computed(() => {
-  if (!valid.value || !isFirstMile.value) return null
-  return pricing.quoteFirstMile({ origin: fmCode.value, zip: zipInfo.value.zip, state: zipInfo.value.state, pkg: pkg.value })
+const fmCurrent = computed(() => {
+  const r = fmServer.value
+  return valid.value && isFirstMile.value && r && r.direct && r.direct.origin === fmCode.value ? r : null
 })
+const fmQuote = computed(() => (fmCurrent.value ? fmCurrent.value.direct : null))
 
 // End-to-end first mile packages (origin point x US hub x last mile, plus direct express) priced with
 // the HS code and value of the customs estimate below them.
@@ -184,9 +219,9 @@ const onEstimate = (e) => {
   if (e && (e.hsCode !== fmInputs.value.hsCode || e.valueUsd !== fmInputs.value.valueUsd)) fmInputs.value = { hsCode: e.hsCode, valueUsd: e.valueUsd }
 }
 const fmPkgs = computed(() => {
-  if (!valid.value || !isFirstMile.value) return null
+  if (!fmCurrent.value) return null
   const d = pricing.data.value
-  const r = landingPackages({ origin: fmCode.value, zip: zipInfo.value.zip, state: zipInfo.value.state, pkg: pkg.value, carriers: d.carriers, rateCards: d.rateCards, ...fmInputs.value })
+  const r = landingPackages({ origin: fmCode.value, zip: zipInfo.value.zip, state: zipInfo.value.state, pkg: pkg.value, carriers: d.carriers, packages: fmCurrent.value.packages || {}, ...fmInputs.value })
   return { ...r, offers: sortOffers(r.offers, 'recommended', r.recommendedKey) }
 })
 // Headline = the cheapest package on the same basis as the list (shipping + customs + duty).
@@ -351,18 +386,26 @@ const daysBarColor = (d) => (d <= 2 ? 'var(--success)' : d <= 4 ? 'var(--accent)
             <p class="empty-desc">{{ t.calc.invalidDesc }}</p>
           </div>
 
+          <!-- quote service unreachable -->
+          <div v-else-if="quoteError && !loading" class="empty">
+            <span class="empty-ico"><Icon name="alert" :size="20" /></span>
+            <div class="empty-title">{{ t.calc.unavailableTitle }}</div>
+            <p class="empty-desc">{{ t.calc.unavailableDesc }}</p>
+            <button type="button" class="btn btn-ghost btn-sm" @click="fetchQuotes">{{ t.calc.retry }}</button>
+          </div>
+
           <!-- first mile: single line -->
-          <template v-else-if="isFirstMile && fmQuote">
+          <template v-else-if="isFirstMile">
             <div class="results-head">
               <div class="row stats">
                 <div class="stat">
                   <span class="mono lbl">{{ t.calc.fmCheapest }}</span>
-                  <span class="val" data-testid="landing-fm-headline">{{ money(fmCheapest ? fmCheapest.total : fmQuote.total) }}</span>
-                  <span class="sub">{{ fmCheapest ? fmCheapest.title + ' · ' + offerDays(fmCheapest, lang) : f(t.calc.fmEta, { days: fmQuote.etaDays }) }}</span>
+                  <span class="val" data-testid="landing-fm-headline">{{ fmCheapest ? money(fmCheapest.total) : fmQuote ? money(fmQuote.total) : '-' }}</span>
+                  <span class="sub">{{ fmCheapest ? fmCheapest.title + ' · ' + offerDays(fmCheapest, lang) : fmQuote ? f(t.calc.fmEta, { days: fmQuote.etaDays }) : '-' }}</span>
                 </div>
               </div>
             </div>
-            <div v-if="busy" class="skeletons"><div class="sk" /></div>
+            <div v-if="showBusy" class="skeletons"><div class="sk" /></div>
             <div v-else-if="fmPkgs">
               <div
                 v-for="o in fmPkgs.offers"
@@ -435,7 +478,7 @@ const daysBarColor = (d) => (d <= 2 ? 'var(--success)' : d <= 4 ? 'var(--accent)
               </div>
             </div>
 
-            <div v-if="busy" class="skeletons">
+            <div v-if="showBusy" class="skeletons">
               <div v-for="i in Math.max(3, Math.min(quotes.length, 6))" :key="i" class="sk" />
             </div>
             <div v-else-if="!quotes.length" class="empty">

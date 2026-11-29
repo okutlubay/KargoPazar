@@ -12,7 +12,7 @@ const legal = inject('kpzLegal', null)
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const DEFAULT_TOPIC = 'demo'
 const telHref = 'tel:' + CO.phone.replace(/[^\d+]/g, '')
-const mailHref = 'mailto:' + CO.email
+const mailHref = 'mailto:hello@kargopazar.com'
 
 // `website` is a honeypot: hidden from people, filled in by naive bots.
 const form = reactive({ name: '', company: '', email: '', topic: DEFAULT_TOPIC, message: '', website: '' })
@@ -107,13 +107,6 @@ function reset() {
               </div>
             </div>
             <div class="row contact-row">
-              <span class="ico-tile"><Icon name="truck" /></span>
-              <div class="col" style="gap: 1px">
-                <span class="lbl">ops@kargopazar.com</span>
-                <span class="sub">{{ t.contact.support }}</span>
-              </div>
-            </div>
-            <div class="row contact-row">
               <span class="ico-tile"><Icon name="mail" /></span>
               <div class="col" style="gap: 1px">
                 <span class="lbl">{{ CO.email }}</span>
@@ -182,7 +175,7 @@ function reset() {
               <p class="send-error-text">{{ t.contact.errors.sendDesc }}</p>
               <div class="send-error-links">
                 <a :href="telHref" class="alt-link">{{ t.contact.phoneLabel }} {{ CO.phone }}</a>
-                <a :href="mailHref" class="alt-link"><Icon name="mail" :size="13" /> {{ CO.email }}</a>
+                <a :href="mailHref" class="alt-link"><Icon name="mail" :size="13" /> hello@kargopazar.com</a>
               </div>
             </div>
             <button type="submit" class="btn btn-accent btn-lg submit" :disabled="sending">

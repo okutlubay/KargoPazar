@@ -2,7 +2,7 @@
 // pros / cons / comparison texts (app/i18n/modules/compare.js), without the app store.
 import { offerFromQuote, annotateOffers, formatParams, aiSummary, compareMatrix, featuresOf, etaRange, rankOffers, DIRECT_EXPRESS, FIRST_MILE_DAYS, PACKAGE_RELIABILITY } from '../app/api/quotePros.js'
 import compareMessages from '../app/i18n/modules/compare.js'
-import { rateShop, firstMileQuote, zoneFor, round2 } from '../shared/rateEngine.js'
+import { zoneFor, round2 } from '../shared/zones.js'
 import { computeLandedCost } from '../shared/landedCost.js'
 import { getTariff, tariffVersion } from '../shared/tariff/index.js'
 import ratesSeed from '../app/data/seed/hs_duty_rates.json'
@@ -20,7 +20,7 @@ function msg(lang, path) {
 }
 const fill = (s, params) => s.replace(/\{(\w+)\}/g, (m, k) => (params[k] ?? m))
 
-/** Rate engine quotes (landing data) -> annotated offers. */
+/** Server quotes (POST /api/public/quote) -> annotated offers. */
 export function landingOffers(quotes, { carriers = [], recommendedKey = null } = {}) {
   const offers = (quotes || []).map(q => offerFromQuote(q, { carriers, declaredValue: 0 }))
   return annotateOffers(offers, { recommendedKey })
@@ -58,13 +58,13 @@ const LANDED_CTX = { rates: ratesSeed, countries: countriesSeed, fx: fxSeed.rate
  * First mile origin (TR, GB, DE...) -> US ZIP: end-to-end packages (consolidated air via the origin
  * point x NJ01/LA01 x a few last mile services) plus DHL Express direct, each with legs
  * first_mile / customs / duty / last_mile (direct: shipping + duty). Same shape as the panel offers.
- *   opts = { origin, zip, state, pkg: {lengthIn, widthIn, heightIn, weightLb}, carriers, rateCards,
- *            hsCode = '6912.00', valueUsd = 100, plan = 'starter', perHub = 3 }
+ *   opts = { origin, zip, state, pkg: {lengthIn, widthIn, heightIn, weightLb}, carriers,
+ *            packages: server quote packages { NJ01: { firstMile, quotes }, LA01: {...} },
+ *            hsCode = '6912.00', valueUsd = 100, perHub = 3 }
  * -> { offers (annotated), recommendedKey, dutyUsd }
  */
 export function landingPackages(opts) {
-  const { origin, zip, state, pkg, carriers = [], rateCards = null, hsCode = '6912.00', valueUsd = 100, plan = 'starter', perHub = 3 } = opts
-  const now = new Date()
+  const { origin, zip, pkg, carriers = [], packages = {}, hsCode = '6912.00', valueUsd = 100, perHub = 3 } = opts
   const weightKg = round2((Number(pkg.weightLb) || 0) / LB_PER_KG)
   const cm3 = (Number(pkg.lengthIn) || 0) * (Number(pkg.widthIn) || 0) * (Number(pkg.heightIn) || 0) * 16.387064
   void tariffVersion.value // re-run once the hs6 table arrives (loaded lazily by Calculator.vue)
@@ -100,9 +100,11 @@ export function landingPackages(opts) {
 
   const offers = []
   for (const hub of ['NJ01', 'LA01']) {
-    const fm = firstMileQuote({ origin, weightKg, parcels: 1, volumetricKg: round2(cm3 / 6000), destHub: hub, handover: 'dropoff', lastMile: 'store', rateCards, plan, now })
-    const firstMile = round2(fm.pickup + fm.consolidation + fm.airFreight)
-    const lm = rateShop({ carriers, hub, toZip: zip, toState: String(state || '').toUpperCase(), pkg, residential: true, declaredValue: 0, insured: false, plan, rateCards, now })
+    const p = packages[hub]
+    if (!p || !p.firstMile) continue
+    const fm = p.firstMile
+    const firstMile = round2(fm.firstMile)
+    const lm = p.quotes || []
     const byPrice = [...lm].sort((a, b) => a.total - b.total)
     const fastest = [...lm].sort((a, b) => (a.etaDays || 99) - (b.etaDays || 99) || a.total - b.total)[0]
     const keep = new Set(byPrice.slice(0, Math.max(1, perHub - 1)).map((q) => q.key))

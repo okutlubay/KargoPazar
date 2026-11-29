@@ -387,7 +387,7 @@ using (var db = NewDb(conn))
     var pc = JsonDocument.Parse(await sv.Public.GetPricingConfigJsonAsync()).RootElement;
     Check("pricing-config shape", pc.GetProperty("carriers").GetArrayLength() == 8 && pc.GetProperty("countries").GetArrayLength() == 4
         && pc.GetProperty("zipCity").GetArrayLength() == jsResolved.GetProperty("zip_city").GetArrayLength()
-        && new[] { "platform", "plans", "firstMile", "carrierAgreements" }.All(k => pc.GetProperty("rateCards").TryGetProperty(k, out var v) && v.ValueKind != JsonValueKind.Null));
+        && !pc.TryGetProperty("rateCards", out _));
     var ship = jsResolved.GetProperty("shipments")[0];
     var order = jsResolved.GetProperty("orders").EnumerateArray().First(o => o.GetProperty("shipmentId").ValueKind == JsonValueKind.String);
     var tr = JsonDocument.Parse(await sv.Public.TrackJsonAsync($"{ship.GetProperty("trackingNo").GetString()}, {order.GetProperty("id").GetString()};NOPE-1")).RootElement;
@@ -538,6 +538,93 @@ var inserts = ParseInserts(sqlText);
     CompareStateToSeed(st2, jsResolved, "002 served");
     Check("002: demo / Demo123! with the precomputed hash", (await sv2.Auth.LoginAsync(new LoginRequest("demo", "Demo123!"))).Token.Length > 20);
     Check("002: seed-now header", sqlText.Contains($"-- seed-now: {now:yyyy-MM-ddTHH:mm:ss}.000Z"));
+}
+
+// ── 3b. public quotes: server port vs browser rate engine ───────────────────
+Console.WriteLine("[3b] POST /api/public/quote vs frontend/src/shared/rateEngine.js");
+{
+    var sv = Services(conn);
+    PublicService.ClearTariffCache();
+    await sv.Seed.EnsureSeededAsync();
+    // pricing-config carries no tariff inputs
+    var cfg = JsonNode.Parse(await sv.Public.GetPricingConfigJsonAsync())!.AsObject();
+    var cfgText = cfg.ToJsonString();
+    Check("pricing-config: no rateCards", cfg["rateCards"] is null);
+    Check("pricing-config: no cost fields", !Regex.IsMatch(cfgText, "\"(base|perLb|resFee|fuelPct|volumeTiers|markup|discountPct|baseDiscountPct)\""));
+    Check("pricing-config: carriers still listed", cfg["carriers"]!.AsArray().Count > 5 && cfgText.Contains("\"transitDays\""));
+
+    var zips = new (string Zip, string State)[] { ("78701", "TX"), ("11201", "NY"), ("98101", "WA"), ("99501", "AK"), ("96813", "HI"), ("90210", "CA"), ("33101", "FL"), ("60601", "IL"), ("73301", "TX"), ("02108", "MA") };
+    var pkgs = new[] { new QuotePackage(10, 8, 4, 2), new QuotePackage(4, 4, 2, 0.4), new QuotePackage(24, 18, 14, 9.7), new QuotePackage(30, 20, 20, 48) };
+    var cases = new List<QuoteRequest>();
+    foreach (var (zipCode, st) in zips)
+        foreach (var p in pkgs)
+        {
+            foreach (var plan in new[] { "starter", "enterprise" })
+                cases.Add(new QuoteRequest("domestic", new[] { "NJ01", "LA01" }, null, zipCode, st, p, plan));
+            foreach (var o in new[] { "TR", "GB", "DE", "FR" })
+                cases.Add(new QuoteRequest("firstMile", null, o, zipCode, st, p, "starter"));
+        }
+
+    string carriersJson, rateCardsJson;
+    using (var db = NewDb(conn))
+    {
+        carriersJson = "[" + string.Join(",", await sv.Store.ReadCollectionAsync(CollectionRegistry.Default.Find("carriers")!)) + "]";
+        rateCardsJson = (await db.AppDocuments.Where(d => d.Name == "rate_cards").Select(d => d.Data).SingleAsync());
+    }
+    var web = new JsonSerializerOptions(JsonSerializerDefaults.Web);
+    var inFile = Path.Combine(Path.GetTempPath(), $"kp-quote-parity-{Guid.NewGuid():N}.json");
+    File.WriteAllText(inFile, $"{{\"carriers\":{carriersJson},\"rateCards\":{rateCardsJson},\"cases\":{JsonSerializer.Serialize(cases, web)}}}");
+    var js = JsonNode.Parse(RunNode(Path.Combine(root, "tests", "KargoPazar.RoundTrip", "quote-parity.mjs"), $"--in=\"{inFile}\"", Tz))!.AsArray();
+    if (Environment.GetEnvironmentVariable("KP_KEEP_PARITY") is null) File.Delete(inFile); else Console.WriteLine("parity input: " + inFile);
+
+    int compared = 0;
+    var mismatches = new List<string>();
+    void Same(string where, JsonNode? a, JsonNode? b)
+    {
+        var x = a?.ToJsonString() ?? "null";
+        var y = b?.ToJsonString() ?? "null";
+        if (double.TryParse(x, NumberStyles.Float, CultureInfo.InvariantCulture, out var dx) && double.TryParse(y, NumberStyles.Float, CultureInfo.InvariantCulture, out var dy))
+        {
+            if (Math.Abs(dx - dy) > 1e-9) mismatches.Add($"{where}: server {x} js {y}");
+        }
+        else if (x != y) mismatches.Add($"{where}: server {x} js {y}");
+        compared++;
+    }
+    void SameQuotes(string where, JsonArray server, JsonArray browser)
+    {
+        Same(where + " count", server.Count, browser.Count);
+        for (int i = 0; i < Math.Min(server.Count, browser.Count); i++)
+            foreach (var f in new[] { "key", "total", "sellPrice", "etaDays", "billableLb", "zone", "onTimePct" })
+                Same($"{where}[{i}].{f}", server[i]![f], browser[i]![f]);
+    }
+    for (int i = 0; i < cases.Count; i++)
+    {
+        var c = cases[i];
+        var server = JsonNode.Parse(JsonSerializer.Serialize(await sv.Public.QuoteAsync(c), web))!;
+        var where = $"{c.Mode} {c.Origin}{string.Join("/", c.Hubs ?? Array.Empty<string>())} {c.Zip} {c.Pkg!.WeightLb}lb {c.Plan}";
+        if (c.Mode == "firstMile")
+        {
+            Same(where + " direct.total", server["direct"]!["total"], js[i]!["direct"]!["total"]);
+            Same(where + " direct.etaDays", server["direct"]!["etaDays"], js[i]!["direct"]!["etaDays"]);
+            Same(where + " direct.destHub", server["direct"]!["destHub"], js[i]!["direct"]!["destHub"]);
+            foreach (var h in new[] { "NJ01", "LA01" })
+            {
+                Same($"{where} {h} firstMile", server["packages"]![h]!["firstMile"]!["firstMile"], js[i]!["packages"]![h]!["firstMile"]);
+                Same($"{where} {h} customsFee", server["packages"]![h]!["firstMile"]!["customsFee"], js[i]!["packages"]![h]!["customsFee"]);
+                SameQuotes($"{where} {h}", server["packages"]![h]!["quotes"]!.AsArray(), js[i]!["packages"]![h]!["quotes"]!.AsArray());
+            }
+        }
+        else
+            foreach (var h in c.Hubs!)
+                SameQuotes($"{where} {h}", server["quotes"]![h]!.AsArray(), js[i]!["quotes"]![h]!.AsArray());
+    }
+    Check($"server quotes match the browser engine ({cases.Count} cases, {compared} values)", mismatches.Count == 0, string.Join("; ", mismatches.Take(8)));
+
+    var sample = JsonSerializer.Serialize(await sv.Public.QuoteAsync(cases[0]), web);
+    Check("quote response has no cost fields", !Regex.IsMatch(sample, "\"(cost|base|fuel|markupPct|carrierCharge|platformFee|ruleNotes)\""));
+    await Expect("quote: bad zip rejected", ErrorCodes.Validation, () => sv.Public.QuoteAsync(new QuoteRequest("domestic", null, null, "7870", "TX", pkgs[0], null)));
+    await Expect("quote: missing weight rejected", ErrorCodes.Validation, () => sv.Public.QuoteAsync(new QuoteRequest("domestic", null, null, "78701", "TX", new QuotePackage(1, 1, 1, 0), null)));
+    await Expect("quote: bad origin rejected", ErrorCodes.Validation, () => sv.Public.QuoteAsync(new QuoteRequest("firstMile", null, "T1", "78701", "TX", pkgs[0], null)));
 }
 
 // ── 4. schema file vs EF model ──────────────────────────────────────────────

@@ -1,7 +1,7 @@
 <script setup>
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { useI18n, APP_LINKS } from '../i18n.js'
-import { round2 } from '../shared/rateEngine.js'
+import { round2 } from '../shared/zones.js'
 import Icon from './Icon.vue'
 
 const { t, f, money } = useI18n()
@@ -39,14 +39,18 @@ const account = computed(() => {
   return { plan: (u.company && u.company.plan) || 'enterprise', customerId: u.customerId || null }
 })
 
+// Sell prices from the server (POST /api/public/quote), both hubs in one request.
+const byHub = ref({})
+watch([() => pricing.data.value, () => account.value.plan], () => {
+  pricing.quoteDomestic({ hubs: ['NJ01', 'LA01'], zip: SAMPLE.zip, state: SAMPLE.state, pkg: SAMPLE.pkg, plan: account.value.plan })
+    .then((r) => { byHub.value = r })
+    .catch(() => { /* API unreachable: the frame shows no rows */ })
+}, { immediate: true })
+
 const rows = computed(() => {
-  const byHub = {}
-  for (const hub of ['NJ01', 'LA01']) {
-    byHub[hub] = pricing.quoteDomestic({ hub, zip: SAMPLE.zip, state: SAMPLE.state, pkg: SAMPLE.pkg, ...account.value })
-  }
   const out = []
   for (const r of ROWS) {
-    const q = byHub[r.hub].find((x) => x.key === r.key)
+    const q = (byHub.value[r.hub] || []).find((x) => x.key === r.key)
     if (!q) continue
     const c = pricing.carrierMeta(q.carrierCode)
     out.push({ ...r, quote: q, name: q.serviceName, color: c.color, ink: c.ink })

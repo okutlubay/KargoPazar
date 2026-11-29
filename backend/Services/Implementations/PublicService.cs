@@ -16,7 +16,6 @@ namespace KargoPazar.Services.Implementations;
 public partial class PublicService : IPublicService
 {
     private const int MaxTrackTokens = 25;
-    private static readonly string[] RateCardKeys = { "platform", "plans", "firstMile", "carrierAgreements" };
 
     private readonly AppDbContext _db;
     private readonly StateStore _store;
@@ -33,38 +32,116 @@ public partial class PublicService : IPublicService
         _notifier = notifier;
     }
 
+    /// <summary>
+    /// Carrier fields the landing may see: names, colors, coverage, transit days, on-time rates and
+    /// service features. Cost inputs (base / perLb tables, residential fee, fuel, volume tiers) and the
+    /// rate cards (markups, agreements) are never sent; prices come from POST /api/public/quote.
+    /// </summary>
+    private static readonly HashSet<string> PrivateCarrierFields = new(StringComparer.Ordinal) { "fuelPct", "volumeTiers", "addressCorrectionFee" };
+    private static readonly HashSet<string> PrivateServiceFields = new(StringComparer.Ordinal) { "base", "perLb", "resFee" };
+
+    public static string PublicCarrierJson(string carrierJson)
+    {
+        if (JsonNode.Parse(carrierJson) is not JsonObject c) return carrierJson;
+        foreach (var f in PrivateCarrierFields) c.Remove(f);
+        if (c["services"] is JsonArray services)
+            foreach (var s in services.OfType<JsonObject>())
+                foreach (var f in PrivateServiceFields) s.Remove(f);
+        return c.ToJsonString();
+    }
+
     public async Task<string> GetPricingConfigJsonAsync()
     {
         await _seed.EnsureSeededAsync();
-        var carriers = await _store.ReadCollectionAsync(_registry.Find("carriers")!);
+        var carriers = (await _store.ReadCollectionAsync(_registry.Find("carriers")!)).Select(PublicCarrierJson).ToList();
         var countries = await _store.ReadCollectionAsync(_registry.Find("countries")!);
         var zipCity = await _store.ReadCollectionAsync(_registry.Find("zip_city")!);
-        var rateCardsJson = await _db.AppDocuments.AsNoTracking().Where(d => d.Name == "rate_cards")
-            .Select(d => d.Data).FirstOrDefaultAsync();
 
         using var ms = new MemoryStream();
         using (var w = new Utf8JsonWriter(ms, StateMapper.WriterOptions))
         {
             w.WriteStartObject();
             WriteArray(w, "carriers", carriers);
-            w.WritePropertyName("rateCards");
-            w.WriteStartObject();
-            JsonElement rc = default;
-            using var rcDoc = rateCardsJson is null ? null : JsonDocument.Parse(rateCardsJson);
-            if (rcDoc is not null) rc = rcDoc.RootElement;
-            foreach (var key in RateCardKeys)
-            {
-                w.WritePropertyName(key);
-                if (rc.ValueKind == JsonValueKind.Object && rc.TryGetProperty(key, out var v)) v.WriteTo(w);
-                else w.WriteNullValue();
-            }
-            w.WriteEndObject();
             WriteArray(w, "countries", countries);
             WriteArray(w, "zipCity", zipCity);
             w.WriteEndObject();
         }
         return Encoding.UTF8.GetString(ms.ToArray());
     }
+
+    // Parsed carriers + rate cards for quotes, reloaded at most every 30 s (panel edits show up quickly).
+    private static (DateTime At, JsonArray Carriers, JsonObject? RateCards)? _tariffCache;
+    private static readonly SemaphoreSlim TariffLock = new(1, 1);
+    private static readonly TimeSpan TariffTtl = TimeSpan.FromSeconds(30);
+
+    private async Task<(JsonArray Carriers, JsonObject? RateCards)> TariffAsync()
+    {
+        if (_tariffCache is { } c && DateTime.UtcNow - c.At < TariffTtl) return (c.Carriers, c.RateCards);
+        await TariffLock.WaitAsync();
+        try
+        {
+            if (_tariffCache is { } c2 && DateTime.UtcNow - c2.At < TariffTtl) return (c2.Carriers, c2.RateCards);
+            await _seed.EnsureSeededAsync();
+            var rows = await _store.ReadCollectionAsync(_registry.Find("carriers")!);
+            var carriers = new JsonArray(rows.Select(r => JsonNode.Parse(r)).ToArray());
+            var rcJson = await _db.AppDocuments.AsNoTracking().Where(d => d.Name == "rate_cards").Select(d => d.Data).FirstOrDefaultAsync();
+            var rateCards = rcJson is null ? null : JsonNode.Parse(rcJson) as JsonObject;
+            _tariffCache = (DateTime.UtcNow, carriers, rateCards);
+            return (carriers, rateCards);
+        }
+        finally
+        {
+            TariffLock.Release();
+        }
+    }
+
+    /// <summary>Drops the cached tariff (tests, or after a reseed).</summary>
+    public static void ClearTariffCache() => _tariffCache = null;
+
+    private static readonly string[] Hubs = { "NJ01", "LA01" };
+    private static readonly HashSet<string> Plans = new(StringComparer.Ordinal) { "starter", "professional", "enterprise" };
+    private const double CubicCmPerCubicIn = 16.387064;
+
+    public async Task<object> QuoteAsync(QuoteRequest req)
+    {
+        var zip = (req.Zip ?? "").Trim();
+        if (!ZipFormat().IsMatch(zip)) throw new ApiException(400, ErrorCodes.Validation, "zip must be a 5 digit US ZIP code");
+        var p = req.Pkg ?? throw new ApiException(400, ErrorCodes.Validation, "pkg is required");
+        static double Clamp(double v, double max) => double.IsFinite(v) ? Math.Clamp(v, 0, max) : 0;
+        var pkg = new Package(Clamp(p.LengthIn, 200), Clamp(p.WidthIn, 200), Clamp(p.HeightIn, 200), Clamp(p.WeightLb, 1000));
+        if (pkg.WeightLb <= 0) throw new ApiException(400, ErrorCodes.Validation, "pkg.weightLb must be greater than 0");
+        var state = (req.State ?? "").Trim().ToUpperInvariant();
+        if (state.Length > 2) state = state[..2];
+        var plan = req.Plan is not null && Plans.Contains(req.Plan) ? req.Plan : "starter";
+        var (carriers, rateCards) = await TariffAsync();
+
+        if (string.Equals(req.Mode, "firstMile", StringComparison.Ordinal))
+        {
+            var origin = (req.Origin ?? "").Trim().ToUpperInvariant();
+            if (origin.Length != 2 || !origin.All(char.IsAsciiLetterUpper)) throw new ApiException(400, ErrorCodes.Validation, "origin must be a 2 letter country code");
+            var weightKg = RateEngine.Round2(pkg.WeightLb / RateEngine.LbPerKg);
+            var cm3 = pkg.LengthIn * pkg.WidthIn * pkg.HeightIn * CubicCmPerCubicIn;
+            var nj = RateEngine.ZoneFor("NJ01", zip);
+            var la = RateEngine.ZoneFor("LA01", zip);
+            var bestHub = la < nj ? "LA01" : "NJ01";
+            // Headline: door to door with the direct last mile (App.vue quoteFirstMile, volumetric /5000).
+            var direct = RateEngine.FirstMile(carriers, rateCards, origin, weightKg, RateEngine.Round2(cm3 / 5000), bestHub, "direct", zip, state, pkg, plan);
+            // Packages: first mile to each hub (volumetric /6000) + that hub's last mile rate shop (calcCompare.js).
+            var packages = Hubs.ToDictionary(h => h, h => new
+            {
+                firstMile = RateEngine.FirstMile(carriers, rateCards, origin, weightKg, RateEngine.Round2(cm3 / 6000), h, "store", null, null, pkg, plan),
+                quotes = RateEngine.RateShop(carriers, h, zip, state, pkg, true, plan, rateCards),
+            });
+            return new { direct, packages };
+        }
+
+        var hubs = (req.Hubs is { Length: > 0 } ? req.Hubs : Hubs).Where(h => Hubs.Contains(h)).Distinct().ToArray();
+        if (hubs.Length == 0) throw new ApiException(400, ErrorCodes.Validation, "hubs must contain NJ01 and/or LA01");
+        return new { quotes = hubs.ToDictionary(h => h, h => RateEngine.RateShop(carriers, h, zip, state, pkg, true, plan, rateCards)) };
+    }
+
+    [GeneratedRegex(@"^\d{5}$")]
+    private static partial Regex ZipFormat();
 
     private static void WriteArray(Utf8JsonWriter w, string name, List<string> items)
     {

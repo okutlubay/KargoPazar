@@ -1,14 +1,9 @@
 <script setup>
 import { shallowRef, provide, onMounted, onUnmounted } from 'vue'
 import { provideI18n } from './i18n.js'
-import { rateShop, zoneFor, firstMileQuote, round2 } from './shared/rateEngine.js'
-import { getPricingConfig, getPublicFx } from './shared/publicApi.js'
+import { zoneFor } from './shared/zones.js'
+import { getPricingConfig, getPublicFx, getQuote } from './shared/publicApi.js'
 import { setRates } from './shared/currency.js'
-import carriersSeed from './app/data/seed/carriers.json'
-// Named imports with a `?landing` query: a separate module id from the panel's default import
-// (app/store/db.js), so tree shaking keeps only the platform tariff blocks in the landing bundle.
-// customerCards (a customer's private agreement) and dynamicOverrides never reach the landing.
-import { platform, plans, carrierAgreements, firstMile } from './app/data/seed/rate_cards.json?landing'
 import countriesSeed from './app/data/seed/countries.json'
 import zip3StateSeed from './app/data/seed/zip3_state.json'
 import Nav from './components/Nav.vue'
@@ -28,14 +23,11 @@ provideI18n()
 
 // ---------------------------------------------------------------------------
 // Pricing context shared by Hero, Calculator and Dashboard.
-// Starts with the bundled seed JSON (instant render, and the fallback when the API is
-// unreachable), then loads the live configuration from GET /api/public/pricing-config,
-// so tariff, carrier and country changes made in the panel show up here too.
-// Same engine as the app: src/shared/rateEngine.js
+// Prices are computed on the server (POST /api/public/quote): carrier cost tables, plan
+// markups and carrier agreements never reach the browser. GET /api/public/pricing-config
+// gives the carrier list (names, colors, transit and on-time data, service features),
+// countries and the ZIP -> city table.
 // ---------------------------------------------------------------------------
-const LB_PER_KG = 2.20462
-const CM3_PER_IN3 = 16.387064
-
 function isRelDate(v) {
   if (!v || typeof v !== 'object' || Array.isArray(v) || typeof v.daysAgo !== 'number') return false
   return Object.keys(v).every((k) => k === 'daysAgo' || k === 'hour' || k === 'minute')
@@ -58,8 +50,7 @@ function resolveDates(value, now = Date.now()) {
 }
 const fromSeed = (seed) => resolveDates(JSON.parse(JSON.stringify(seed)))
 
-const rateCardsSeed = { platform, plans, carrierAgreements, firstMile, customerCards: [], dynamicOverrides: [] }
-// Hero and Dashboard frames show the "logged in" panel: Enterprise plan, no customer card.
+// Hero and Dashboard frames show the "logged in" panel: Enterprise plan.
 const LANDING_USER = Object.freeze({ company: { plan: 'enterprise' }, customerId: null })
 
 // ZIP -> city table (26 KB) is only needed by the calculator: loaded on idle or when the
@@ -80,8 +71,7 @@ function loadZipCity() {
 
 function seedData() {
   return {
-    carriers: fromSeed(carriersSeed),
-    rateCards: fromSeed(rateCardsSeed),
+    carriers: [],
     countries: fromSeed(countriesSeed),
     user: LANDING_USER,
     zipCity: zipCitySeed,
@@ -93,9 +83,7 @@ function withApi(cfg) {
   const base = seedData()
   if (!cfg || typeof cfg !== 'object') return base
   return {
-    carriers: Array.isArray(cfg.carriers) && cfg.carriers.length ? cfg.carriers : base.carriers,
-    // The public config carries the platform tariff blocks; customer cards stay from the seed.
-    rateCards: cfg.rateCards && typeof cfg.rateCards === 'object' ? { ...base.rateCards, ...cfg.rateCards } : base.rateCards,
+    carriers: Array.isArray(cfg.carriers) ? cfg.carriers : base.carriers,
     countries: Array.isArray(cfg.countries) && cfg.countries.length ? cfg.countries : base.countries,
     user: base.user,
     zipCity: Array.isArray(cfg.zipCity) && cfg.zipCity.length ? cfg.zipCity : base.zipCity,
@@ -110,7 +98,7 @@ function refresh() {
   if (loading) return loading
   lastLoad = Date.now()
   loading = getPricingConfig()
-    .then((cfg) => { data.value = withApi(cfg) })
+    .then((cfg) => { data.value = withApi(cfg); quoteCache.clear() })
     .catch(() => { /* API unreachable: keep the current (seed or last loaded) data */ })
     .finally(() => { loading = null })
   return loading
@@ -158,22 +146,24 @@ function lookupZip(zip) {
   return { status: 'unknown', zip: v }
 }
 
-/** US domestic rate shop with the Starter plan (landing visitors have no account). */
-function quoteDomestic({ hub, zip, state, pkg, plan = 'starter', customerId = null, residential = true }) {
-  const d = data.value
-  return rateShop({
-    carriers: d.carriers,
-    hub,
-    toZip: zip,
-    toState: String(state || '').toUpperCase(),
-    pkg,
-    residential,
-    declaredValue: 0,
-    plan,
-    rateCards: d.rateCards,
-    customerId,
-    now: new Date(),
-  })
+// Server quotes, cached per request (inputs repeat while the visitor edits the form).
+const quoteCache = new Map()
+function cachedQuote(req) {
+  const key = JSON.stringify(req)
+  let p = quoteCache.get(key)
+  if (!p) {
+    p = getQuote(req).catch((e) => { quoteCache.delete(key); throw e })
+    quoteCache.set(key, p)
+    if (quoteCache.size > 60) quoteCache.delete(quoteCache.keys().next().value)
+  }
+  return p
+}
+const pkgOf = (pkg) => ({ lengthIn: Number(pkg.lengthIn) || 0, widthIn: Number(pkg.widthIn) || 0, heightIn: Number(pkg.heightIn) || 0, weightLb: Number(pkg.weightLb) || 0 })
+
+/** US domestic rate shop (Starter plan for visitors) -> Promise<{ NJ01?: Quote[], LA01?: Quote[] }>. */
+function quoteDomestic({ hubs = ['NJ01', 'LA01'], zip, state, pkg, plan = 'starter' }) {
+  return cachedQuote({ mode: 'domestic', hubs, zip, state: String(state || '').toUpperCase(), pkg: pkgOf(pkg), plan })
+    .then((r) => (r && r.quotes) || {})
 }
 
 /** Closer US hub for a ZIP (lower zone wins, NJ01 on ties). */
@@ -183,29 +173,12 @@ function bestHub(zip) {
   return la < nj ? { hub: 'LA01', zone: la, zones: { NJ01: nj, LA01: la } } : { hub: 'NJ01', zone: nj, zones: { NJ01: nj, LA01: la } }
 }
 
-/** First mile (GB/TR/DE...) + US last mile, one parcel, Starter plan. */
+/**
+ * First mile (TR/GB/DE...) to a US ZIP, one parcel, Starter plan ->
+ * Promise<{ direct: { total, etaDays, destHub, ... }, packages: { NJ01: { firstMile, quotes }, LA01: {...} } }>.
+ */
 function quoteFirstMile({ origin, zip, state, pkg }) {
-  const d = data.value
-  const { hub } = bestHub(zip)
-  const weightKg = round2((Number(pkg.weightLb) || 0) / LB_PER_KG)
-  const volumetricKg = round2(((Number(pkg.lengthIn) || 0) * (Number(pkg.widthIn) || 0) * (Number(pkg.heightIn) || 0) * CM3_PER_IN3) / 5000)
-  const q = firstMileQuote({
-    origin,
-    weightKg,
-    parcels: 1,
-    volumetricKg,
-    destHub: hub,
-    handover: 'dropoff',
-    lastMile: 'direct',
-    toZip: zip,
-    toState: String(state || '').toUpperCase(),
-    pkg,
-    carriers: d.carriers,
-    rateCards: d.rateCards,
-    plan: 'starter',
-    now: new Date(),
-  })
-  return { ...q, destHub: hub }
+  return cachedQuote({ mode: 'firstMile', origin, zip, state: String(state || '').toUpperCase(), pkg: pkgOf(pkg), plan: 'starter' })
 }
 
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v))

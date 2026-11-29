@@ -36,21 +36,8 @@ export function zoneMap(arr) {
   return o
 }
 
-/** zoneTable[hub][first digit of destination ZIP] -> zone 2..8 */
-export const ZONE_TABLE = {
-  NJ01: [2, 2, 3, 4, 5, 6, 6, 7, 8, 8],
-  LA01: [8, 8, 8, 7, 7, 6, 5, 5, 4, 2],
-}
-
-/**
- * Refinements on top of the first digit table (ZIP3 ranges, inclusive).
- * Alaska and Hawaii are always zone 8; Oregon / Washington are zone 4 from LA01.
- */
-export const ZONE_OVERRIDES = [
-  { from: 967, to: 968, zone: 8 },
-  { from: 995, to: 999, zone: 8 },
-  { hub: 'LA01', from: 970, to: 994, zone: 4 },
-]
+// Zone tables live in zones.js (no tariff data, imported by the landing page).
+export { ZONE_TABLE, ZONE_OVERRIDES } from './zones.js'
 
 export const US_HUBS = ['NJ01', 'LA01']
 

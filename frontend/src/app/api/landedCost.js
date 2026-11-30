@@ -28,7 +28,7 @@ import { loadTariff, getTariff, tariffVersion } from '@/shared/tariff/index.js'
 
 export { LINE_LABEL_KEYS, DDU_COLLECTION_FEE_USD, normalizeHs } from '@/shared/landedCost.js'
 
-const SEED_FX = { USD: 1, TRY: 41.6, EUR: 0.85, GBP: 0.74 }
+const SEED_FX = { USD: 1, TRY: 50, EUR: 0.85, GBP: 0.74 }
 let hsCache = null
 
 // The bundled 6-digit tariff loads lazily; reading tariffVersion makes computed callers re-run once it is ready.

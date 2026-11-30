@@ -35,7 +35,7 @@ import { audit } from '../store/events.js'
 export const API_BASE_URL = 'https://api.kargopazar.com/v1'
 export const API_VERSION = '2026-10-01'
 
-const SAMPLE_TO = { name: 'Jordan Blake', line1: '9500 Wilshire Blvd', line2: '', city: 'Beverly Hills', state: 'CA', zip: '90210', country: 'US', residential: true }
+const SAMPLE_TO = { name: 'Kerem Aksoy', line1: '9500 Wilshire Blvd', line2: '', city: 'Beverly Hills', state: 'CA', zip: '90210', country: 'US', residential: true }
 const SAMPLE_PKG = { lengthIn: 12, widthIn: 10, heightIn: 6, weightLb: 3 }
 
 function lastShipmentId() {
@@ -96,7 +96,7 @@ export const CONSOLE_ENDPOINTS = [
   },
   {
     id: 'createOrder', method: 'POST', path: '/v1/orders', scope: 'orders:write', params: [], body: 'json',
-    sample: () => ({ channelOrderNo: 'ERP-55013', customer: { name: 'Jordan Blake', email: 'jordan.blake@example.com' }, shipTo: { ...SAMPLE_TO }, items: [{ sku: 'KP-MUG-001', title: 'Handmade Ceramic Mug', qty: 2, unitPrice: 24 }] }),
+    sample: () => ({ channelOrderNo: 'ERP-55013', customer: { name: 'Kerem Aksoy', email: 'kerem.aksoy@example.com' }, shipTo: { ...SAMPLE_TO }, items: [{ sku: 'KP-MUG-001', title: 'Handmade Ceramic Mug', qty: 2, unitPrice: 24 }] }),
     request: [F('channelOrderNo', 'string'), F('customer.name', 'string', true), F('customer.email', 'string'), F('shipTo', 'object', true), F('items[]', 'array', true), F('package', 'object')],
     response: [F('id', 'string'), F('status', 'string'), F('addressScore', 'integer'), F('addressIssues[]', 'array')],
     responseSample: { id: 'ORD-10483', object: 'order', channel: 'api', status: 'awaiting_shipment', addressScore: 96, addressIssues: [] },

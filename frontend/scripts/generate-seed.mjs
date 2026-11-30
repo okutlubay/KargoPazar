@@ -140,9 +140,9 @@ function pickCity(r) {
   return r.w(DEST_CITIES, weights)
 }
 
-const FIRST = ['Emma', 'Liam', 'Olivia', 'Noah', 'Ava', 'Ethan', 'Sophia', 'Mason', 'Isabella', 'Lucas', 'Mia', 'Logan', 'Amelia', 'James', 'Harper', 'Benjamin', 'Evelyn', 'Elijah', 'Abigail', 'Oliver', 'Emily', 'Jacob', 'Ella', 'Aiden', 'Madison', 'Carter', 'Scarlett', 'Jayden', 'Grace', 'Wyatt', 'Chloe', 'Owen', 'Lily', 'Caleb', 'Aria', 'Nathan', 'Zoey', 'Isaac', 'Nora', 'Hunter', 'Hannah', 'Priya', 'Arjun', 'Mei', 'Wei', 'Hiroshi', 'Yuki', 'Sofia', 'Mateo', 'Camila', 'Diego', 'Valentina', 'Santiago', 'Lucia', 'Aaliyah', 'Malik', 'Imani', 'Andre', 'Keisha', 'Jamal', 'Fatima', 'Omar', 'Layla', 'Yusuf', 'Leila', 'Daniel', 'Rachel', 'Samuel', 'Naomi', 'Ari', 'Tessa', 'Colin', 'Bridget', 'Declan', 'Siobhan', 'Anika', 'Rohan', 'Kavya', 'Minh', 'Linh', 'Jin', 'Tomas', 'Ingrid', 'Freya', 'Nikolai', 'Anya', 'Elena', 'Marco', 'Giulia', 'Pierre', 'Camille', 'Hugo', 'Ruth', 'Gideon', 'Maren', 'Theo', 'Esme', 'Rafael', 'Nadia', 'Kofi', 'Ama', 'Sienna', 'Beckett', 'Juniper', 'Silas', 'Wren', 'Ann']
-const LAST = ['Anderson', 'Brooks', 'Carter', 'Diaz', 'Edwards', 'Foster', 'Garcia', 'Hughes', 'Iverson', 'Jenkins', 'Kim', 'Lopez', 'Morales', 'Nguyen', 'Ortiz', 'Patel', 'Quinn', 'Reyes', 'Sullivan', 'Underwood', 'Vasquez', 'Walsh', 'Xu', 'Young', 'Zimmerman', 'Bennett', 'Chavez', 'Dawson', 'Ellis', 'Fleming', 'Gutierrez', 'Hale', 'Ibarra', 'Jensen', 'Kowalski', 'Lindqvist', 'Mendoza', 'Novak', 'OBrien', 'Park', 'Ramirez', 'Schultz', 'Tran', 'Vogel', 'Whitaker', 'Yamamoto', 'Abbott', 'Barrett', 'Caldwell', 'Dunn', 'Espinoza', 'Greer', 'Holloway', 'Ingram', 'Jacobs', 'Keller', 'Lawson', 'Mercer', 'Nash', 'Okafor', 'Pruitt', 'Rosales', 'Sato', 'Tanaka', 'Valdez', 'Weaver', 'Adeyemi', 'Bishop', 'Coleman', 'Delgado', 'Farrell', 'Gallagher', 'Hernandez', 'Kaplan', 'Levy', 'Moreno', 'Nakamura', 'Olsen', 'Petrov', 'Rahman', 'Singh', 'Torres', 'Vance', 'Wolfe', 'Chen', 'Das', 'Haddad', 'Mensah', 'Brewer', 'Castillo', 'Donovan', 'Fairbanks', 'Hollis', 'Kerr', 'Lund', 'Marsh', 'Pena', 'Rowe', 'Sandoval', 'Tate', 'Voss', 'Yoder']
-const NAME_BLOCK = new Set(['Chloe Kim', 'Nathan Chen', 'Andre Young', 'Grace Park', 'Emma Walsh', 'Ann Brewer'])
+const FIRST = ['Ayşe', 'Fatma', 'Hasan', 'Mehmet', 'Ali', 'Zeynep', 'Emine', 'Hüseyin', 'Mustafa', 'Elif', 'Murat', 'Esra', 'Burak', 'Merve', 'Emre', 'Selin', 'Can', 'Deniz', 'Ece', 'Kerem', 'Gizem', 'Onur', 'Büşra', 'Serkan', 'Derya', 'Cem', 'Pınar', 'Oğuz', 'Seda', 'Tolga', 'Hande', 'Barış', 'Nur', 'Kaan', 'İrem', 'Volkan', 'Aslı', 'Erkan', 'Tuğba', 'Yusuf', 'Melike', 'Sinan', 'Ebru', 'Ahmet', 'Dilek', 'Ozan', 'Gamze', 'Halil', 'Sevgi', 'İbrahim', 'Ceren', 'Furkan', 'Özge', 'Kemal', 'Gül', 'Umut', 'Damla', 'Cengiz', 'Leyla', 'Arda', 'Sibel', 'Levent', 'Nihan', 'Okan', 'Yasemin', 'Bora', 'Ezgi', 'Tarık', 'Şule', 'Taner', 'Ayşe', 'Fatma', 'Hasan', 'Mehmet', 'Ali', 'Zeynep', 'Emine', 'Hüseyin', 'Mustafa', 'Elif', 'Murat', 'Esra', 'Burak', 'Merve', 'Emre', 'Selin', 'Can', 'Deniz', 'Ece', 'Kerem', 'Gizem', 'Onur', 'Büşra', 'Serkan', 'Derya', 'Cem', 'Pınar', 'Oğuz', 'Seda', 'Tolga', 'Hande', 'Barış', 'Nur', 'Kaan', 'İrem', 'Volkan', 'Aslı']
+const LAST = ['Yılmaz', 'Kaya', 'Demir', 'Çelik', 'Şahin', 'Yıldız', 'Yıldırım', 'Öztürk', 'Aydın', 'Özdemir', 'Arslan', 'Doğan', 'Kılıç', 'Aslan', 'Çetin', 'Kara', 'Koç', 'Kurt', 'Özkan', 'Şimşek', 'Polat', 'Korkmaz', 'Özcan', 'Eren', 'Çakır', 'Yavuz', 'Acar', 'Şen', 'Aktaş', 'Güler', 'Yalçın', 'Güneş', 'Bozkurt', 'Bulut', 'Keskin', 'Ünal', 'Turan', 'Özer', 'Işık', 'Sarı', 'Tekin', 'Taş', 'Köse', 'Yüksel', 'Ateş', 'Aksoy', 'Uçar', 'Ekinci', 'Sezer', 'Erdem', 'Duman', 'Bayram', 'Karaca', 'Tuna', 'Akın', 'Sönmez', 'Oral', 'Tümer', 'Başaran', 'Coşkun', 'Altun', 'Dinç', 'Ergin', 'Gündüz', 'Kalkan', 'Metin', 'Oruç', 'Sevim', 'Toprak', 'Yılmaz', 'Kaya', 'Demir', 'Çelik', 'Şahin', 'Yıldız', 'Yıldırım', 'Öztürk', 'Aydın', 'Özdemir', 'Arslan', 'Doğan', 'Kılıç', 'Aslan', 'Çetin', 'Kara', 'Koç', 'Kurt', 'Özkan', 'Şimşek', 'Polat', 'Korkmaz', 'Özcan', 'Eren', 'Çakır', 'Yavuz', 'Acar', 'Şen', 'Aktaş', 'Güler', 'Yalçın', 'Güneş', 'Bozkurt']
+const NAME_BLOCK = new Set(['Hande Arslan', 'Volkan Kara', 'Cengiz Eren', 'Seda Sarı', 'Ayşe Korkmaz', 'Aslı Şimşek'])
 const EMAIL_DOMAINS = ['gmail.com', 'outlook.com', 'yahoo.com', 'icloud.com', 'proton.me', 'hotmail.com']
 const AREA = { NY: ['212', '718', '917', '646'], CA: ['213', '415', '619', '310', '510', '408', '916'], TX: ['512', '713', '214', '210', '817'], FL: ['305', '407', '813', '904', '954'], IL: ['312', '773', '847'], WA: ['206', '253', '509', '425'], MA: ['617', '857', '508'], NJ: ['201', '973', '609', '551'], PA: ['215', '267', '412', '717'], GA: ['404', '470', '912', '706'], CO: ['303', '720', '719'], AZ: ['602', '480', '520', '928'], OR: ['503', '971', '541'] }
 const COMPANY_NAMES = ['Blue Heron Studio', 'Maple & Thread', 'Juniper Home Goods', 'Cedar Loft Interiors', 'Northwind Florals', 'Harbor Lane Cafe', 'Oak & Olive Market', 'Riverstone Design Co.', 'Sunday Pottery Club', 'Brightside Dental', 'Kettle & Crumb Bakery', 'Fern Street Yoga', 'Little Atlas Books', 'Copperline Architects', 'Meadowbrook Gifts']
@@ -150,11 +150,12 @@ const COMPANY_NAMES = ['Blue Heron Studio', 'Maple & Thread', 'Juniper Home Good
 function personName(r) {
   for (;;) {
     const n = `${r.pick(FIRST)} ${r.pick(LAST)}`
-    if (!NAME_BLOCK.has(n)) return n.replace('OBrien', "O'Brien")
+    if (!NAME_BLOCK.has(n)) return n
   }
 }
 function emailFor(r, name) {
-  const [f, l] = name.toLowerCase().replace(/[^a-z ]/g, '').split(' ')
+  const ascii = name.replace(/[çğıöşüÇĞİÖŞÜ]/g, (c) => 'cgiosuCGIOSU'['çğıöşüÇĞİÖŞÜ'.indexOf(c)])
+  const [f, l] = ascii.toLowerCase().replace(/[^a-z ]/g, '').split(' ')
   const style = r.int(0, 3)
   const local = style === 0 ? `${f}.${l}` : style === 1 ? `${f}${l}${r.int(1, 99)}` : style === 2 ? `${f[0]}${l}` : `${f}_${l}${r.int(80, 99)}`
   return `${local}@${r.pick(EMAIL_DOMAINS)}`
@@ -405,7 +406,7 @@ out('user', {
   id: 'USR-001',
   username: 'demo',
   password: 'Demo123!',
-  name: 'Demo Kullanıcı',
+  name: 'Ayşe Yılmaz',
   email: 'demo@kargopazar.com',
   phone: '+90 532 555 01 48',
   role: 'owner',
@@ -473,11 +474,11 @@ out('roles', {
 })
 
 out('team', [
-  { id: 'USR-001', name: 'Demo Kullanıcı', email: 'demo@kargopazar.com', role: 'owner', status: 'active', initials: 'DK', joinedAt: rel(212, 10, 12), lastActiveAt: rel(0, 8, 55) },
-  { id: 'USR-002', name: 'Demo Kullanıcı 2', email: 'demo2@ornek-demo.example', role: 'admin', status: 'active', initials: 'D2', joinedAt: rel(205, 14, 30), lastActiveAt: rel(0, 8, 21) },
-  { id: 'USR-003', name: 'Demo Kullanıcı 3', email: 'demo3@ornek-demo.example', role: 'operations', status: 'active', initials: 'D3', joinedAt: rel(190, 9, 45), lastActiveAt: rel(1, 16, 48) },
-  { id: 'USR-004', name: 'Demo Kullanıcı 4', email: 'demo4@ornek-demo.example', role: 'finance', status: 'active', initials: 'D4', joinedAt: rel(160, 11, 5), lastActiveAt: rel(2, 10, 14) },
-  { id: 'USR-005', name: 'Demo Kullanıcı 5', email: 'demo5@ornek-demo.example', role: 'readonly', status: 'active', initials: 'D5', joinedAt: rel(74, 15, 20), lastActiveAt: rel(6, 13, 37) },
+  { id: 'USR-001', name: 'Ayşe Yılmaz', email: 'demo@kargopazar.com', role: 'owner', status: 'active', initials: 'AY', joinedAt: rel(212, 10, 12), lastActiveAt: rel(0, 8, 55) },
+  { id: 'USR-002', name: 'Mehmet Kaya', email: 'mehmet.kaya@ornek-demo.example', role: 'admin', status: 'active', initials: 'MK', joinedAt: rel(205, 14, 30), lastActiveAt: rel(0, 8, 21) },
+  { id: 'USR-003', name: 'Fatma Demir', email: 'fatma.demir@ornek-demo.example', role: 'operations', status: 'active', initials: 'FD', joinedAt: rel(190, 9, 45), lastActiveAt: rel(1, 16, 48) },
+  { id: 'USR-004', name: 'Hasan Çelik', email: 'hasan.celik@ornek-demo.example', role: 'finance', status: 'active', initials: 'HÇ', joinedAt: rel(160, 11, 5), lastActiveAt: rel(2, 10, 14) },
+  { id: 'USR-005', name: 'Zeynep Arslan', email: 'zeynep.arslan@ornek-demo.example', role: 'readonly', status: 'active', initials: 'ZA', joinedAt: rel(74, 15, 20), lastActiveAt: rel(6, 13, 37) },
 ])
 
 out('hubs', [
@@ -563,7 +564,7 @@ out('hs_codes', HS_CODES)
 }
 
 // Exchange rates (units of currency per 1 USD), a fixed demo snapshot, no live FX service.
-out('fx', { base: 'USD', date: '2026-10-01', rates: { USD: 1, TRY: 41.6, EUR: 0.85, GBP: 0.74 }, source: 'demo' })
+out('fx', { base: 'USD', date: '2026-11-30', rates: { USD: 1, TRY: 50, EUR: 0.85, GBP: 0.74 }, source: 'demo' })
 out('zip3_state', ZIP3_STATE)
 out(
   'zip_city',
@@ -634,7 +635,7 @@ const RATE_CARDS = {
       validFrom: rel(95, 0, 0),
       validUntil: rel(-270, 23, 59),
       status: 'approved',
-      approvedBy: 'Demo Kullanıcı 2',
+      approvedBy: 'Mehmet Kaya',
       createdAt: rel(97, 15, 40),
       note: L('Yıllık hacim taahhüdü karşılığında 12 aylık özel fiyat', '12 month special pricing against an annual volume commitment'),
     },
@@ -1437,7 +1438,7 @@ const ri = stream('intl')
 const STAGES = ['created', 'origin_received', 'consolidation', 'in_flight', 'us_customs', 'customs_cleared', 'at_us_hub', 'last_mile_labeled', 'out_for_delivery', 'completed']
 // TR origin first mile shipments are bulk stock replenishments of the demo company (shipped from its
 // Istanbul HQ via the Istanbul consolidation point). GB origin ones belong to the UK pilot customer.
-const TR_SENDER = { name: 'Demo Kullanıcı 3', company: LEGAL_NAME, line1: HQ_ADDRESS.line1, line2: '', district: HQ_ADDRESS.district, city: HQ_ADDRESS.city, state: HQ_ADDRESS.state, zip: HQ_ADDRESS.zip, phone: COMPANY_PHONE }
+const TR_SENDER = { name: 'Fatma Demir', company: LEGAL_NAME, line1: HQ_ADDRESS.line1, line2: '', district: HQ_ADDRESS.district, city: HQ_ADDRESS.city, state: HQ_ADDRESS.state, zip: HQ_ADDRESS.zip, phone: COMPANY_PHONE }
 const GB_SENDER = { name: 'George Pennington', company: UK_CUSTOMER, line1: '22 High Street', line2: '', city: 'Chipping Norton', state: 'Oxfordshire', zip: 'OX7 5AD', phone: '+44 1608 555 014' }
 // The UK pilot customer's own catalogue (not part of the demo company's products.json)
 const UK_PRODUCTS = [
@@ -2106,8 +2107,8 @@ out('rules', [
 ])
 
 out('api_keys', [
-  { id: 'KEY-001', name: 'ERP integration', env: 'live', prefix: 'kp_live_7Hq2', last4: '9f3a', masked: 'kp_live_7Hq2••••••••••••••••9f3a', scopes: ['orders:read', 'orders:write', 'shipments:write', 'rates:read', 'tracking:read'], createdAt: rel(96, 10, 12), lastUsedAt: rel(0, 8, 51), createdBy: 'Demo Kullanıcı 2', status: 'active' },
-  { id: 'KEY-002', name: 'Staging tests', env: 'test', prefix: 'kp_test_Lm81', last4: 'c07e', masked: 'kp_test_Lm81••••••••••••••••c07e', scopes: ['rates:read', 'shipments:write', 'tracking:read', 'webhooks:manage'], createdAt: rel(61, 14, 3), lastUsedAt: rel(3, 17, 29), createdBy: 'Demo Kullanıcı', status: 'active' },
+  { id: 'KEY-001', name: 'ERP integration', env: 'live', prefix: 'kp_live_7Hq2', last4: '9f3a', masked: 'kp_live_7Hq2••••••••••••••••9f3a', scopes: ['orders:read', 'orders:write', 'shipments:write', 'rates:read', 'tracking:read'], createdAt: rel(96, 10, 12), lastUsedAt: rel(0, 8, 51), createdBy: 'Mehmet Kaya', status: 'active' },
+  { id: 'KEY-002', name: 'Staging tests', env: 'test', prefix: 'kp_test_Lm81', last4: 'c07e', masked: 'kp_test_Lm81••••••••••••••••c07e', scopes: ['rates:read', 'shipments:write', 'tracking:read', 'webhooks:manage'], createdAt: rel(61, 14, 3), lastUsedAt: rel(3, 17, 29), createdBy: 'Ayşe Yılmaz', status: 'active' },
 ])
 
 {
@@ -2240,8 +2241,8 @@ out('api_keys', [
     sc.lastDurationMs = run2.find((r) => r.scenarioId === sc.id).durationMs
   }
   const runs = [
-    { id: 'RUN-001', startedAt: rel(44, 14, 10), finishedAt: rel(44, 14, 26), env: 'staging', version: 'v0.9.1', suiteIds: suites.map((s) => s.id), triggeredBy: 'Demo Kullanıcı 3', results: run1, passed: run1.filter((r) => r.result === 'passed').length, failed: 3, skipped: 0, passRate: Math.round((run1.filter((r) => r.result === 'passed').length / run1.length) * 1000) / 1000 },
-    { id: 'RUN-002', startedAt: rel(37, 10, 2), finishedAt: rel(37, 10, 18), env: 'staging', version: 'v0.9.2', suiteIds: suites.map((s) => s.id), triggeredBy: 'Demo Kullanıcı 3', results: run2, passed: run2.length, failed: 0, skipped: 0, passRate: 1 },
+    { id: 'RUN-001', startedAt: rel(44, 14, 10), finishedAt: rel(44, 14, 26), env: 'staging', version: 'v0.9.1', suiteIds: suites.map((s) => s.id), triggeredBy: 'Fatma Demir', results: run1, passed: run1.filter((r) => r.result === 'passed').length, failed: 3, skipped: 0, passRate: Math.round((run1.filter((r) => r.result === 'passed').length / run1.length) * 1000) / 1000 },
+    { id: 'RUN-002', startedAt: rel(37, 10, 2), finishedAt: rel(37, 10, 18), env: 'staging', version: 'v0.9.2', suiteIds: suites.map((s) => s.id), triggeredBy: 'Fatma Demir', results: run2, passed: run2.length, failed: 0, skipped: 0, passRate: 1 },
   ]
   out('test_suites', { suites, runs })
 }
@@ -2412,7 +2413,7 @@ out('api_keys', [
     [58, 9, 40, 'USR-002', 'webhook.create', 'webhook', 'WH-02', 'Webhook eklendi', 'Webhook added'],
     [40, 16, 20, 'USR-001', 'rule.update', 'rule', 'RUL-001', 'Kural güncellendi: Değer > $250 ise sigorta ve imza', 'Rule updated: Value > $250: insurance and signature'],
     [60, 12, 0, 'USR-002', 'rule.update', 'rule', 'RUL-003', 'Kural güncellendi: Amazon 2 gün', 'Rule updated: Amazon 2 days'],
-    [74, 15, 20, 'USR-001', 'team.invite', 'user', 'USR-005', 'Ekip üyesi davet edildi: Demo Kullanıcı 5 (Salt okunur)', 'Team member invited: Demo Kullanıcı 5 (Read only)'],
+    [74, 15, 20, 'USR-001', 'team.invite', 'user', 'USR-005', 'Ekip üyesi davet edildi: Zeynep Arslan (Salt okunur)', 'Team member invited: Zeynep Arslan (Read only)'],
     [97, 15, 40, 'USR-002', 'rate_card.create', 'rate_card', 'RC-C-001', 'Özel tarife oluşturuldu: Örnek Ev Tekstili özel anlaşması', 'Custom rate card created: Örnek Ev Tekstili special agreement'],
     [3, 10, 14, 'USR-004', 'wallet.topup', 'wallet', 'card_4242', `Bakiye yüklendi: ${MANUAL_TXT}`, `Balance topped up: ${MANUAL_TXT}`],
     [120, 15, 30, 'USR-001', 'store.connect', 'store', 'ST-EBAY', 'eBay mağazası bağlandı', 'eBay store connected'],
@@ -2442,7 +2443,7 @@ out('api_keys', [
     const savings = round2(list.reduce((s, x) => s + x.aiPick.savingsVsDefault, 0))
     const at = list.length ? addMin(list[0]._date, -3) : atDay(d, 10, 0)
     return {
-      id: `BAT-${pad(21 + k, 4)}`, at: relOf(at), createdBy: k % 2 ? 'Demo Kullanıcı 3' : 'Demo Kullanıcı',
+      id: `BAT-${pad(21 + k, 4)}`, at: relOf(at), createdBy: k % 2 ? 'Fatma Demir' : 'Ayşe Yılmaz',
       orderCount: list.length, labelCount: list.length, failed: 0, shipmentIds: list.map((s) => s.id),
       hubs: { NJ01: list.filter((s) => s.hub === 'NJ01').length, LA01: list.filter((s) => s.hub === 'LA01').length },
       totalCost, defaultCost: round2(totalCost + savings), savings, savingsPct: totalCost ? Math.round((savings / (totalCost + savings)) * 1000) / 1000 : 0,

@@ -64,12 +64,12 @@ const feedbackState = ref(null) // 'applied' | 'rejected'
 const pending = ref(0)
 
 const SAMPLES = [
-  { key: 'missingUnit', addr: { name: 'Rachel Greer', line1: '484 Market St', line2: '', city: 'San Diego', state: 'CA', zip: '92101' } },
-  { key: 'zipMismatch', addr: { name: 'Siobhan Nguyen', line1: '4667 Tremont St', line2: 'Apt 11F', city: 'Boston', state: 'MA', zip: '02141' } },
-  { key: 'typo', addr: { name: 'Emily Castillo', line1: '3624 Trypn St', line2: '', city: 'Charlotte', state: 'NC', zip: '28204' } },
-  { key: 'poBox', addr: { name: 'Bridget Diaz', line1: 'P.O. Box 4717', line2: '', city: 'Montclair', state: 'NJ', zip: '07043' }, carrier: 'UPS' },
-  { key: 'clean', addr: { name: 'Santiago Nakamura', line1: '841 Pennsylvania Ave', line2: 'Unit 16', city: 'Washington', state: 'DC', zip: '20005' } },
-  { key: 'noStreet', addr: { name: 'Anika Iverson', line1: 'Shattuck Ave', line2: '', city: 'Berkeley', state: 'CA', zip: '94709' } },
+  { key: 'missingUnit', addr: { name: 'Ezgi Bayram', line1: '484 Market St', line2: '', city: 'San Diego', state: 'CA', zip: '92101' } },
+  { key: 'zipMismatch', addr: { name: 'Ali Aslan', line1: '4667 Tremont St', line2: 'Apt 11F', city: 'Boston', state: 'MA', zip: '02141' } },
+  { key: 'typo', addr: { name: 'Gizem Polat', line1: '3624 Trypn St', line2: '', city: 'Charlotte', state: 'NC', zip: '28204' } },
+  { key: 'poBox', addr: { name: 'Hasan Çelik', line1: 'P.O. Box 4717', line2: '', city: 'Montclair', state: 'NJ', zip: '07043' }, carrier: 'UPS' },
+  { key: 'clean', addr: { name: 'Özge Öztürk', line1: '841 Pennsylvania Ave', line2: 'Unit 16', city: 'Washington', state: 'DC', zip: '20005' } },
+  { key: 'noStreet', addr: { name: 'Zeynep Aydın', line1: 'Shattuck Ave', line2: '', city: 'Berkeley', state: 'CA', zip: '94709' } },
 ]
 const CARRIERS = [
   { value: '', label: () => t('aiAddress.test.carrierAny') },

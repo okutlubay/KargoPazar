@@ -36,7 +36,7 @@ const router = useRouter()
 const route = useRoute()
 
 const SAMPLE_SENDERS = {
-  GB: { name: 'Emily Carter', company: 'Brighton Ceramics Ltd', line1: '14 Kensington Gardens', line2: '', city: 'Brighton', state: 'East Sussex', zip: 'bn1 4al', phone: '+44 1273 555 014' },
+  GB: { name: 'Gizem Demir', company: 'Brighton Ceramics Ltd', line1: '14 Kensington Gardens', line2: '', city: 'Brighton', state: 'East Sussex', zip: 'bn1 4al', phone: '+44 1273 555 014' },
   TR: { name: 'Ayşe Demir', company: 'Kapadokya Seramik Atölyesi', line1: 'Cumhuriyet Mah. Atatürk Cad. No:18', line2: '', city: 'Avanos', state: 'Nevşehir', zip: '50500', phone: '+90 384 555 0118' },
   DE: { name: 'Lena Hoffmann', company: 'Schwarzwald Holzkunst GmbH', line1: 'Hauptstraße 42', line2: '', city: 'Freiburg im Breisgau', state: '', zip: '79098', phone: '+49 761 555 0142' },
 }
@@ -71,7 +71,7 @@ function fillSample() {
   const s = SAMPLE_SENDERS[draft.origin]
   if (s) { draft.sender = { ...s, country: draft.origin }; return }
   const ex = cfg.value?.addressFormat?.postalExample || ''
-  draft.sender = { name: 'Alex Morgan', company: 'Demo Export Co.', line1: '1 Market Street', city: tx(cfg.value?.name), state: '', zip: ex, country: draft.origin }
+  draft.sender = { name: 'Deniz Oral', company: 'Demo Export Co.', line1: '1 Market Street', city: tx(cfg.value?.name), state: '', zip: ex, country: draft.origin }
 }
 
 // ---- steps

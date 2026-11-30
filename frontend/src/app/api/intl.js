@@ -576,9 +576,9 @@ const CSV_ALIASES = {
 
 export function recipientsCsvTemplate() {
   return 'name,company,line1,line2,city,state,zip,phone\r\n' +
-    'Olivia Bennett,,1200 Pine St,Apt 4B,Seattle,WA,98101,+1 206 555 0110\r\n' +
-    'Mateo Alvarez,,405 Congress Ave,,Austin,TX,78701,+1 512 555 0142\r\n' +
-    'Harper Chen,Chen Studio,88 Court St,Suite 3,Brooklyn,NY,11201,\r\n'
+    'Hasan Yavuz,,1200 Pine St,Apt 4B,Seattle,WA,98101,+1 206 555 0110\r\n' +
+    'Sevgi Turan,,405 Congress Ave,,Austin,TX,78701,+1 512 555 0142\r\n' +
+    'Emre Kara,Chen Studio,88 Court St,Suite 3,Brooklyn,NY,11201,\r\n'
 }
 
 function splitCsv(text) {
@@ -821,12 +821,12 @@ export function createIntl(draft) {
 // ---------------------------------------------------------------------------
 
 const DEMO_RECIPIENTS = [
-  { name: 'Olivia Bennett', line1: '1200 Pine St', line2: 'Apt 4B', city: 'Seattle', state: 'WA', zip: '98101' },
-  { name: 'Mateo Alvarez', line1: '405 Congress Ave', line2: '', city: 'Austin', state: 'TX', zip: '78701' },
-  { name: 'Harper Chen', line1: '88 Court St', line2: 'Suite 3', city: 'Brooklyn', state: 'NY', zip: '11201' },
-  { name: 'Ethan Whitaker', line1: '233 S Wacker Dr', line2: '', city: 'Chicago', state: 'IL', zip: '60606' },
-  { name: 'Nora Okafor', line1: '1 Faneuil Hall Sq', line2: '', city: 'Boston', state: 'MA', zip: '02109' },
-  { name: 'Julian Kowalski', line1: '1600 Broadway', line2: 'Unit 12', city: 'Denver', state: 'CO', zip: '80202' },
+  { name: 'Hasan Yavuz', line1: '1200 Pine St', line2: 'Apt 4B', city: 'Seattle', state: 'WA', zip: '98101' },
+  { name: 'Sevgi Turan', line1: '405 Congress Ave', line2: '', city: 'Austin', state: 'TX', zip: '78701' },
+  { name: 'Emre Kara', line1: '88 Court St', line2: 'Suite 3', city: 'Brooklyn', state: 'NY', zip: '11201' },
+  { name: 'Zeynep Ateş', line1: '233 S Wacker Dr', line2: '', city: 'Chicago', state: 'IL', zip: '60606' },
+  { name: 'Tuğba Coşkun', line1: '1 Faneuil Hall Sq', line2: '', city: 'Boston', state: 'MA', zip: '02109' },
+  { name: 'Kaan Sönmez', line1: '1600 Broadway', line2: 'Unit 12', city: 'Denver', state: 'CO', zip: '80202' },
 ]
 
 function packageFor(rec, i, n) {

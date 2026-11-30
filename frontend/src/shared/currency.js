@@ -1,7 +1,7 @@
 // Display currency (landing + panel). Every internal amount is USD; screens convert for display.
 //
 //   import { fx, displayCurrency, rate, toDisplay, fromDisplay, convert, setDisplayCurrency } from '@/shared/currency.js'
-//   rate('TRY')          -> 41.6   (units per 1 USD, demo rate)
+//   rate('TRY')          -> 50   (units per 1 USD, demo rate)
 //   toDisplay(120.19)    -> 5000   (USD -> display currency)
 //   fromDisplay(5000)    -> 120.19 (display currency -> USD)
 //   convert(10, 'EUR', 'GBP')
@@ -17,8 +17,8 @@ export const CURRENCY_KEY = 'kpz_demo:currency'
 export const DEFAULT_CURRENCY = 'TRY'
 export const DEFAULT_FX = Object.freeze({
   base: 'USD',
-  date: '2026-10-01',
-  rates: Object.freeze({ USD: 1, TRY: 41.6, EUR: 0.85, GBP: 0.74 }),
+  date: '2026-11-30',
+  rates: Object.freeze({ USD: 1, TRY: 50, EUR: 0.85, GBP: 0.74 }),
   source: 'demo',
 })
 

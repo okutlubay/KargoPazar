@@ -5,7 +5,7 @@
  * computeLandedCost(params, ctx) -> LandedCost
  *   params = { hsCode, origin = 'TR', dest = 'US', valueUsd, qty = 1, unitValueUsd?, incoterm = 'DDP' }
  *     valueUsd is the TOTAL customs value of the line in USD. When it is missing, unitValueUsd * qty is used.
- *   ctx = { rates: hs_duty_rates rows, countries: country rows, fx: { USD: 1, TRY: 41.6, ... } (per USD), hsCodes?: hs_codes rows,
+ *   ctx = { rates: hs_duty_rates rows, countries: country rows, fx: { USD: 1, TRY: 50, ... } (per USD), hsCodes?: hs_codes rows,
  *           tariff?: bundled 6-digit tariff (shared/tariff, getTariff()) }
  *   Rate lookup: editable demo row (hs_duty_rates) -> bundled tariff row -> same heading -> chapter average -> country default.
  *

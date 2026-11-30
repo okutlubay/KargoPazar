@@ -117,7 +117,7 @@ using (var db = NewDb(conn))
 {
     var o = await db.Collection("orders").AsNoTracking().FirstAsync(e => EF.Property<string>(e, "id") == "ORD-10343");
     Check("typed orders.status/customer_email/address_score", (string)o["status"] == "delivered"
-        && (string)o["customer_email"] == "wren.valdez@yahoo.com" && Convert.ToDouble(o["address_score"]) == 99);
+        && (string)o["customer_email"] == "volkan.kalkan@yahoo.com" && Convert.ToDouble(o["address_score"]) == 99);
     var u = await db.Users.AsNoTracking().SingleAsync();
     Check("users row: username/email/company_id + BCrypt", u.Username == "demo" && u.Email == "demo@kargopazar.com"
         && u.CompanyId == "CUS-001" && BCrypt.Net.BCrypt.Verify("Demo123!", u.PasswordHash) && !u.Profile.Contains("Demo123!"));

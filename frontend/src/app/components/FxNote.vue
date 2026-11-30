@@ -1,5 +1,5 @@
 <script setup>
-// Small "Kur: demo, 1 USD = 41,60 TRY" note for screens that show converted totals.
+// Small "Kur: demo, 1 USD = 50,00 TRY" note for screens that show converted totals.
 //   <FxNote />            hidden while the display currency is USD
 //   <FxNote always />     always visible (shows the TRY rate when the display currency is USD)
 import { computed } from 'vue'

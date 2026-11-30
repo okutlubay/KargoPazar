@@ -15,7 +15,7 @@ namespace KargoPazar.Services.Implementations;
 /// </summary>
 public class SeedService : ISeedService
 {
-    public const string DefaultSeedVersion = "2026.11.1";
+    public const string DefaultSeedVersion = "2026.11.2";
     public const string DefaultPassword = "Demo123!";
     public const string DefaultTimeZone = "Europe/Istanbul";
     private const string ResourcePrefix = "KargoPazar.Seed.";

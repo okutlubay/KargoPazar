@@ -20,24 +20,24 @@ const STORES = [
 
 // Sample rows shaped like the demo account's seed data (US recipients, US carriers).
 const SHIPMENT_ROWS = [
-  { id: 'SHP-20931', name: 'Ann Brewer', city: 'Austin', state: 'TX', zip: '78701', hub: 'NJ01', key: 'UPS-GROUND', w: 2, status: 'in_transit', eta: 3 },
-  { id: 'SHP-20930', name: 'Marcus Lee', city: 'Brooklyn', state: 'NY', zip: '11201', hub: 'NJ01', key: 'USPS-GA', w: 1, status: 'out_for_delivery', eta: 1 },
-  { id: 'SHP-20929', name: 'Priya Natarajan', city: 'Seattle', state: 'WA', zip: '98101', hub: 'LA01', key: 'ONT-GROUND', w: 3, status: 'label_created', eta: 2 },
-  { id: 'SHP-20928', name: 'Daniel Ortiz', city: 'Chicago', state: 'IL', zip: '60601', hub: 'NJ01', key: 'FDX-HOME', w: 4, status: 'in_transit', eta: 2 },
-  { id: 'SHP-20927', name: 'Hannah Kim', city: 'Boston', state: 'MA', zip: '02108', hub: 'NJ01', key: 'USPS-PM', w: 1, status: 'delivered' },
-  { id: 'SHP-20926', name: 'Rachel Green', city: 'Denver', state: 'CO', zip: '80202', hub: 'LA01', key: 'DHLE-EXP', w: 2, status: 'exception' },
-  { id: 'SHP-20925', name: 'Tom Alvarez', city: 'Miami', state: 'FL', zip: '33101', hub: 'NJ01', key: 'UPS-GROUND', w: 5, status: 'delivered' },
+  { id: 'SHP-20931', name: 'Aslı Şimşek', city: 'Austin', state: 'TX', zip: '78701', hub: 'NJ01', key: 'UPS-GROUND', w: 2, status: 'in_transit', eta: 3 },
+  { id: 'SHP-20930', name: 'Erkan Bulut', city: 'Brooklyn', state: 'NY', zip: '11201', hub: 'NJ01', key: 'USPS-GA', w: 1, status: 'out_for_delivery', eta: 1 },
+  { id: 'SHP-20929', name: 'Sinan Keskin', city: 'Seattle', state: 'WA', zip: '98101', hub: 'LA01', key: 'ONT-GROUND', w: 3, status: 'label_created', eta: 2 },
+  { id: 'SHP-20928', name: 'Bora Çetin', city: 'Chicago', state: 'IL', zip: '60601', hub: 'NJ01', key: 'FDX-HOME', w: 4, status: 'in_transit', eta: 2 },
+  { id: 'SHP-20927', name: 'Melike Arslan', city: 'Boston', state: 'MA', zip: '02108', hub: 'NJ01', key: 'USPS-PM', w: 1, status: 'delivered' },
+  { id: 'SHP-20926', name: 'Ezgi Ünal', city: 'Denver', state: 'CO', zip: '80202', hub: 'LA01', key: 'DHLE-EXP', w: 2, status: 'exception' },
+  { id: 'SHP-20925', name: 'Yusuf Turan', city: 'Miami', state: 'FL', zip: '33101', hub: 'NJ01', key: 'UPS-GROUND', w: 5, status: 'delivered' },
 ]
 
 const ORDER_ROWS = [
-  { id: 'ORD-10482', channel: 'etsy', no: 'ETS-49102', name: 'Ann Brewer', dest: 'Austin, TX', items: 2, score: 96, status: 'awaiting_shipment' },
-  { id: 'ORD-10481', channel: 'shopify', no: '#SH-5531', name: 'Olivia Carter', dest: 'Portland, OR', items: 1, score: 91, status: 'awaiting_shipment' },
-  { id: 'ORD-10480', channel: 'amazon', no: '113-4471902-5520137', name: 'Kevin Brooks', dest: 'Phoenix, AZ', items: 3, score: 88, status: 'labeled' },
-  { id: 'ORD-10479', channel: 'etsy', no: 'ETS-49087', name: 'Grace Wu', dest: 'San Diego, CA', items: 1, score: 52, status: 'on_hold' },
-  { id: 'ORD-10478', channel: 'ebay', no: '12-10988-44721', name: 'Samuel Price', dest: 'Atlanta, GA', items: 2, score: 94, status: 'shipped' },
-  { id: 'ORD-10477', channel: 'shopify', no: '#SH-5529', name: 'Emily Foster', dest: 'Jersey City, NJ', items: 4, score: 99, status: 'shipped' },
-  { id: 'ORD-10476', channel: 'amazon', no: '113-9920184-3301825', name: 'Nathan Hughes', dest: 'Dallas, TX', items: 1, score: 67, status: 'awaiting_shipment' },
-  { id: 'ORD-10475', channel: 'ebay', no: '12-10971-39015', name: 'Laura Bennett', dest: 'Philadelphia, PA', items: 1, score: 90, status: 'awaiting_shipment' },
+  { id: 'ORD-10482', channel: 'etsy', no: 'ETS-49102', name: 'Aslı Şimşek', dest: 'Austin, TX', items: 2, score: 96, status: 'awaiting_shipment' },
+  { id: 'ORD-10481', channel: 'shopify', no: '#SH-5531', name: 'Hasan Demir', dest: 'Portland, OR', items: 1, score: 91, status: 'awaiting_shipment' },
+  { id: 'ORD-10480', channel: 'amazon', no: '113-4471902-5520137', name: 'Melike Kaya', dest: 'Phoenix, AZ', items: 3, score: 88, status: 'labeled' },
+  { id: 'ORD-10479', channel: 'etsy', no: 'ETS-49087', name: 'Gül Aksoy', dest: 'San Diego, CA', items: 1, score: 52, status: 'on_hold' },
+  { id: 'ORD-10478', channel: 'ebay', no: '12-10988-44721', name: 'Tarık Çetin', dest: 'Atlanta, GA', items: 2, score: 94, status: 'shipped' },
+  { id: 'ORD-10477', channel: 'shopify', no: '#SH-5529', name: 'Gizem Yıldız', dest: 'Jersey City, NJ', items: 4, score: 99, status: 'shipped' },
+  { id: 'ORD-10476', channel: 'amazon', no: '113-9920184-3301825', name: 'Volkan Öztürk', dest: 'Dallas, TX', items: 1, score: 67, status: 'awaiting_shipment' },
+  { id: 'ORD-10475', channel: 'ebay', no: '12-10971-39015', name: 'Tuğba Yavuz', dest: 'Philadelphia, PA', items: 1, score: 90, status: 'awaiting_shipment' },
 ]
 
 const MANIFEST_ROWS = [

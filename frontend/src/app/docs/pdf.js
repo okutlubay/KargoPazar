@@ -68,7 +68,7 @@ export const f = {
   moneyDual: (usd, d = 2, sep = ' ') => (fx.display === 'USD' || usd == null
     ? F.money(usd, lang(), 'USD', d)
     : `${F.money(toDisplay(usd), lang(), fx.display, d)}${sep}(${F.money(usd, lang(), 'USD', d)})`),
-  /** "Kur: demo, 1 USD = 41,60 TRY" ('' when the display currency is USD). */
+  /** "Kur: demo, 1 USD = 50,00 TRY" ('' when the display currency is USD). */
   fxNote: () => (fx.display === 'USD' ? '' : t('fx.note', { rate: F.number(rate(fx.display), lang(), fx.display === 'TRY' ? 2 : 4), cur: fx.display }) + ' (' + F.date(fx.date, lang()) + ')'),
   number: (v, d = 0) => F.number(v, lang(), d),
   percent: (v, d = 1) => F.percent(v, lang(), d),

@@ -672,9 +672,9 @@ export function validateCsvRows(parsed, mapping = parsed.mapping) {
 export function ordersCsvTemplate() {
   return toCsv([
     ['order_no', 'customer_name', 'email', 'phone', 'company', 'address1', 'address2', 'city', 'state', 'zip', 'country', 'sku', 'title', 'qty', 'unit_price', 'weight_lb', 'length_in', 'width_in', 'height_in', 'package_weight_lb', 'tags'],
-    ['WEB-2001', 'Jordan Blake', 'jordan.blake@example.com', '+1 (512) 555-0101', '', '600 Congress Ave', 'Apt 5C', 'Austin', 'TX', '78701', 'US', 'CER-MUG-12', 'Handmade Ceramic Mug 12oz', '2', '28.00', '0.9', '12', '10', '6', '2.6', 'gift'],
-    ['WEB-2001', 'Jordan Blake', 'jordan.blake@example.com', '+1 (512) 555-0101', '', '600 Congress Ave', 'Apt 5C', 'Austin', 'TX', '78701', 'US', 'SOP-OLV-3', 'Olive Oil Soap Set of 3', '1', '18.00', '0.8', '', '', '', '', ''],
-    ['WEB-2002', 'Priya Raman', 'priya.raman@example.com', '', 'Raman Studio', '1450 Market St', 'Suite 210', 'San Francisco', 'CA', '94103', 'US', '', 'Linen Tea Towel', '3', '14.50', '0.3', '', '', '', '', 'wholesale'],
+    ['WEB-2001', 'Kerem Aksoy', 'kerem.aksoy@example.com', '+1 (512) 555-0101', '', '600 Congress Ave', 'Apt 5C', 'Austin', 'TX', '78701', 'US', 'CER-MUG-12', 'Handmade Ceramic Mug 12oz', '2', '28.00', '0.9', '12', '10', '6', '2.6', 'gift'],
+    ['WEB-2001', 'Kerem Aksoy', 'kerem.aksoy@example.com', '+1 (512) 555-0101', '', '600 Congress Ave', 'Apt 5C', 'Austin', 'TX', '78701', 'US', 'SOP-OLV-3', 'Olive Oil Soap Set of 3', '1', '18.00', '0.8', '', '', '', '', ''],
+    ['WEB-2002', 'Zeynep Kalkan', 'zeynep.kalkan@example.com', '', 'Kalkan Studio', '1450 Market St', 'Suite 210', 'San Francisco', 'CA', '94103', 'US', '', 'Linen Tea Towel', '3', '14.50', '0.3', '', '', '', '', 'wholesale'],
   ])
 }
 

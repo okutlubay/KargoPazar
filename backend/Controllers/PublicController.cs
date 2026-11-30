@@ -32,13 +32,21 @@ public class PublicController : ControllerBase
         return this.RawJson(json);
     }
 
-    /// <summary>{ carriers, rateCards: { platform, plans, firstMile, carrierAgreements }, countries, zipCity }.</summary>
+    /// <summary>{ carriers (no cost fields), countries, zipCity }. Prices: POST quote.</summary>
     [HttpGet("pricing-config")]
     public async Task<IActionResult> PricingConfig()
     {
         Response.Headers.CacheControl = "public, max-age=60";
         return this.RawJson(await _public.GetPricingConfigJsonAsync());
     }
+
+    /// <summary>
+    /// Landing calculator prices. domestic -> { quotes: { NJ01: [..], LA01: [..] } };
+    /// firstMile -> { direct, packages: { NJ01: { firstMile, quotes }, LA01: {..} } }. Sell prices only.
+    /// </summary>
+    [HttpPost("quote")]
+    [EnableRateLimiting("QuoteRateLimit")]
+    public async Task<IActionResult> Quote([FromBody] QuoteRequest request) => Ok(await _public.QuoteAsync(request));
 
     /// <summary>q = comma separated tracking / order numbers -> [{ query, found, shipment }].</summary>
     [HttpGet("track")]

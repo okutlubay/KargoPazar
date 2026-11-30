@@ -104,6 +104,7 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("AuthRateLimit", ctx => PerIp(ctx, builder.Configuration.GetValue("RateLimit:LoginPerWindow", 10), TimeSpan.FromMinutes(5)));
     options.AddPolicy("LeadRateLimit", ctx => PerIp(ctx, 10, TimeSpan.FromMinutes(10)));
     options.AddPolicy("PublicRateLimit", ctx => PerIp(ctx, 120, TimeSpan.FromMinutes(1)));
+    options.AddPolicy("QuoteRateLimit", ctx => PerIp(ctx, 240, TimeSpan.FromMinutes(1)));
     options.OnRejected = async (ctx, ct) =>
     {
         var isLogin = ctx.HttpContext.Request.Path.StartsWithSegments("/api/auth/login");

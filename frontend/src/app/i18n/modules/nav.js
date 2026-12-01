@@ -13,7 +13,7 @@ export default {
       stores: 'Pazaryerleri', syncLogs: 'Senkron log\'u', carrierAccounts: 'Taşıyıcı Hesaplarım', api: 'API ve Webhook\'lar',
       billing: 'Cüzdan ve Faturalar', plan: 'Plan', settings: 'Ayarlar',
       adminCarriers: 'Taşıyıcılar', adminCarrierDetail: 'Taşıyıcı detayı', adminRateCards: 'Tarife Kartları',
-      adminCountries: 'Ülke Yapılandırması', adminCustomers: 'Müşteriler', adminSystem: 'Sistem Durumu', adminRnd: 'Ar-Ge İş Paketleri',
+      adminCountries: 'Ülke Yapılandırması', adminCustomers: 'Müşteriler', adminLeads: 'Talepler', adminSystem: 'Sistem Durumu', adminRnd: 'Ar-Ge İş Paketleri',
       notifications: 'Bildirimler', notFound: 'Bulunamadı', login: 'Giriş', forgot: 'Şifremi unuttum', signup: 'Erken erişim', onboarding: 'Kurulum',
     },
     shell: {
@@ -51,7 +51,7 @@ export default {
       stores: 'Marketplaces', syncLogs: 'Sync log', carrierAccounts: 'My Carrier Accounts', api: 'API and Webhooks',
       billing: 'Wallet and Invoices', plan: 'Plan', settings: 'Settings',
       adminCarriers: 'Carriers', adminCarrierDetail: 'Carrier details', adminRateCards: 'Rate Cards',
-      adminCountries: 'Country Configuration', adminCustomers: 'Customers', adminSystem: 'System Status', adminRnd: 'R&D Work Packages',
+      adminCountries: 'Country Configuration', adminCustomers: 'Customers', adminLeads: 'Leads', adminSystem: 'System Status', adminRnd: 'R&D Work Packages',
       notifications: 'Notifications', notFound: 'Not found', login: 'Sign in', forgot: 'Forgot password', signup: 'Early access', onboarding: 'Setup',
     },
     shell: {

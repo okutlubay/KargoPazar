@@ -79,6 +79,7 @@ export const NAV = [
       { name: 'admin-rate-cards', icon: 'dollar' },
       { name: 'admin-countries', icon: 'globe' },
       { name: 'admin-customers', icon: 'users' },
+      { name: 'admin-leads', icon: 'mail' },
       { name: 'admin-system', icon: 'server' },
       { name: 'admin-rnd', icon: 'flag' },
     ],

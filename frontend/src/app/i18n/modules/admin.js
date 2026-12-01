@@ -155,6 +155,16 @@ export default {
         },
       },
 
+      leads: {
+        subtitle: 'Landing iletişim formundan gelen talepler (sunucudaki leads tablosu), en yeni en üstte.',
+        privacy: 'Bu kayıtlar gerçek ziyaretçilerin kişisel verisidir; yalnızca platform yöneticisi görür. IP ve tarayıcı bilgisi gösterilmez.',
+        kpiTotal: 'Toplam talep', kpi7: 'Son 7 gün', kpi30: 'Son 30 gün', kpiEarly: 'Erken erişim',
+        refresh: 'Yenile', refreshed: 'Talepler yenilendi', searchPh: 'Ad, e-posta, şirket, telefon veya mesaj ara',
+        date: 'Tarih', person: 'Kişi', email: 'E-posta', company: 'Şirket', phone: 'Telefon', topic: 'Konu', message: 'Mesaj', lang: 'Dil', source: 'Kaynak',
+        topics: { early_access: 'Erken erişim', demo: 'Demo talebi', pricing: 'Fiyatlandırma', integration: 'Entegrasyon', partnership: 'İş birliği', none: 'Belirtilmemiş' },
+        empty: 'Henüz talep yok', emptyDesc: 'Landing iletişim formundan gelen talepler burada listelenir.',
+        noMessage: 'Mesaj yazılmamış.', reply: 'E-postayla yanıtla', replySubject: 'KargoPazar talebiniz #{id}',
+      },
       customers: {
         subtitle: 'Pilot müşteri şirketleri: plan, hacim, bağlı kanallar ve son 30 gün gönderileri (platform görünümü).',
         readOnly: 'Bu görünüm salt okunurdur. Demo tek kullanıcıyla çalıştığı için diğer müşteriler yalnızca özet olarak gösterilir.',
@@ -393,6 +403,16 @@ export default {
         },
       },
 
+      leads: {
+        subtitle: 'Requests from the landing contact form (server leads table), newest first.',
+        privacy: 'These records are real visitors\' personal data and only the platform administrator sees them. IP and browser details are not shown.',
+        kpiTotal: 'Total leads', kpi7: 'Last 7 days', kpi30: 'Last 30 days', kpiEarly: 'Early access',
+        refresh: 'Refresh', refreshed: 'Leads refreshed', searchPh: 'Search name, e-mail, company, phone or message',
+        date: 'Date', person: 'Contact', email: 'E-mail', company: 'Company', phone: 'Phone', topic: 'Topic', message: 'Message', lang: 'Language', source: 'Source',
+        topics: { early_access: 'Early access', demo: 'Demo request', pricing: 'Pricing', integration: 'Integration', partnership: 'Partnership', none: 'Not specified' },
+        empty: 'No leads yet', emptyDesc: 'Requests from the landing contact form are listed here.',
+        noMessage: 'No message.', reply: 'Reply by e-mail', replySubject: 'Your KargoPazar request #{id}',
+      },
       customers: {
         subtitle: 'Pilot customer companies: plan, volume, connected channels and shipments in the last 30 days (platform view).',
         readOnly: 'This view is read only. Since the demo runs with a single user, other customers are shown as a summary only.',

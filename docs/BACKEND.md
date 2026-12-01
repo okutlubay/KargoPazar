@@ -41,6 +41,7 @@ Tüm yanıtlar JSON, camelCase. Hatalar: `{ "code": "SNAKE_OR_UPPER_CODE", "mess
 | POST | `/api/public/quote` | - | Landing fiyatları sunucuda hesaplanır (`RateEngine.cs`, `shared/rateEngine.js` platform yolunun birebir karşılığı). `{ mode: "domestic", hubs: ["NJ01","LA01"], zip, state, pkg: {lengthIn, widthIn, heightIn, weightLb}, plan }` → `{ quotes: { NJ01: Quote[], LA01: Quote[] } }`; `{ mode: "firstMile", origin: "TR", zip, state, pkg, plan }` → `{ direct, packages: { NJ01: { firstMile, quotes }, LA01: {...} } }`. Yanıtta yalnızca satış fiyatı alanları vardır (`total`, `sellPrice`, `etaDays`, `billableLb`, `zone`, `onTimePct` ...); maliyet, marj, yakıt ve indirim alanları yoktur. Geçersiz ZIP / ağırlık / ülke: `400 {code:"VALIDATION"}`. IP başına dakikada 240 istek |
 | GET | `/api/public/track?q=...` | - | Virgülle ayrılmış takip no / sipariş no; `[{query, found, shipment}]` (herkese açık takip sayfası; müşteri e-postası gibi kişisel alanlar çıkarılır). Ayrıntı aşağıda |
 | POST | `/api/public/leads` | - | `{name, email, company, phone, message, ...}` → `201 {id}` (landing iletişim formu). Ayrıntı aşağıda |
+| GET | `/api/admin/leads?limit=500` | ✓ (yalnızca platform yöneticisi) | Landing talepleri, en yeni en üstte (`limit` 1-1000): `[{id, name, email, company, phone, message, createdAt, topic, lang, source}]`. IP ve user agent dönmez. Başka hesap: `403 {code:"FORBIDDEN"}`. Panelde Yönetim > Talepler |
 
 ### Batch op'ları
 

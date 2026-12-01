@@ -76,6 +76,7 @@ export const routes = [
   { path: '/admin/rate-cards', name: 'admin-rate-cards', component: v('admin/RateCardsView'), meta: { title: 'nav.adminRateCards', group: 'admin' } },
   { path: '/admin/countries', name: 'admin-countries', component: v('admin/CountriesView'), meta: { title: 'nav.adminCountries', group: 'admin' } },
   { path: '/admin/customers', name: 'admin-customers', component: v('admin/CustomersView'), meta: { title: 'nav.adminCustomers', group: 'admin' } },
+  { path: '/admin/leads', name: 'admin-leads', component: v('admin/LeadsView'), meta: { title: 'nav.adminLeads', group: 'admin' } },
   { path: '/admin/system', name: 'admin-system', component: v('admin/SystemView'), meta: { title: 'nav.adminSystem', group: 'admin' } },
   { path: '/admin/rnd', name: 'admin-rnd', component: v('admin/RndView'), meta: { title: 'nav.adminRnd', group: 'admin' } },
 

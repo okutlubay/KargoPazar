@@ -86,7 +86,14 @@ export function relative(iso, locale = 'tr', now = Date.now()) {
   if (abs < 60) return rtf.format(Math.round(diff), 'second')
   if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute')
   if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour')
-  if (abs < 86400 * 30) return rtf.format(Math.round(diff / 86400), 'day')
+  if (abs < 86400 * 30) {
+    // Calendar-day difference, so 38 hours ago on the previous date reads "yesterday", not "2 days ago".
+    const startOf = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime() }
+    const days = Math.round((startOf(new Date(iso).getTime()) - startOf(now)) / 86400000)
+    // Only today/yesterday/tomorrow use words; Turkish "evvelsi gün" / "öbür gün" read oddly, so use "2 gün önce".
+    if (Math.abs(days) <= 1) return rtf.format(days, 'day')
+    return new Intl.RelativeTimeFormat(locale === 'tr' ? 'tr-TR' : 'en-US', { numeric: 'always' }).format(days, 'day')
+  }
   if (abs < 86400 * 365) return rtf.format(Math.round(diff / (86400 * 30)), 'month')
   return rtf.format(Math.round(diff / (86400 * 365)), 'year')
 }

@@ -44,12 +44,12 @@
       "id": "TXN-7622",
       "at": {
         "daysAgo": 16,
-        "hour": 19,
-        "minute": 4
+        "hour": 12,
+        "minute": 59
       },
       "type": "opening",
-      "amount": 178.88,
-      "balanceAfter": 178.88,
+      "amount": 287.09,
+      "balanceAfter": 287.09,
       "description": {
         "tr": "Devreden bakiye",
         "en": "Balance carried forward"
@@ -60,35 +60,35 @@
       "id": "TXN-7623",
       "at": {
         "daysAgo": 16,
-        "hour": 19,
-        "minute": 5
+        "hour": 13,
+        "minute": 0
       },
       "type": "label",
-      "amount": -26.47,
-      "balanceAfter": 152.41,
+      "amount": -31.4,
+      "balanceAfter": 255.69,
       "description": {
-        "tr": "Etiket · FedEx Home Delivery",
-        "en": "Label · FedEx Home Delivery"
+        "tr": "Etiket · UPS Ground",
+        "en": "Label · UPS Ground"
       },
       "status": "completed",
-      "shipmentId": "SHP-20854"
+      "shipmentId": "SHP-20853"
     },
     {
       "id": "TXN-7624",
       "at": {
         "daysAgo": 16,
         "hour": 19,
-        "minute": 6
+        "minute": 5
       },
-      "type": "topup",
-      "amount": 500,
-      "balanceAfter": 652.41,
+      "type": "label",
+      "amount": -11.88,
+      "balanceAfter": 243.81,
       "description": {
-        "tr": "Otomatik yükleme · Visa •••• 4242",
-        "en": "Auto top up · Visa •••• 4242"
+        "tr": "Etiket · USPS Priority Mail",
+        "en": "Label · USPS Priority Mail"
       },
       "status": "completed",
-      "method": "auto"
+      "shipmentId": "SHP-20854"
     },
     {
       "id": "TXN-7625",
@@ -98,8 +98,8 @@
         "minute": 11
       },
       "type": "label",
-      "amount": -67.04,
-      "balanceAfter": 585.37,
+      "amount": -83.31,
+      "balanceAfter": 160.5,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
@@ -112,28 +112,45 @@
       "at": {
         "daysAgo": 15,
         "hour": 9,
+        "minute": 12
+      },
+      "type": "topup",
+      "amount": 500,
+      "balanceAfter": 660.5,
+      "description": {
+        "tr": "Otomatik yükleme · Visa •••• 4242",
+        "en": "Auto top up · Visa •••• 4242"
+      },
+      "status": "completed",
+      "method": "auto"
+    },
+    {
+      "id": "TXN-7627",
+      "at": {
+        "daysAgo": 15,
+        "hour": 9,
         "minute": 59
       },
       "type": "label",
-      "amount": -3.35,
-      "balanceAfter": 582.02,
+      "amount": -12.76,
+      "balanceAfter": 647.74,
       "description": {
-        "tr": "Etiket · UPS 2nd Day Air (kendi hesap, platform ücreti)",
-        "en": "Label · UPS 2nd Day Air (own account, platform fee)"
+        "tr": "Etiket · DHL eCommerce Parcel Expedited",
+        "en": "Label · DHL eCommerce Parcel Expedited"
       },
       "status": "completed",
       "shipmentId": "SHP-20856"
     },
     {
-      "id": "TXN-7627",
+      "id": "TXN-7628",
       "at": {
         "daysAgo": 15,
         "hour": 10,
         "minute": 18
       },
       "type": "label",
-      "amount": -14.56,
-      "balanceAfter": 567.46,
+      "amount": -21.65,
+      "balanceAfter": 626.09,
       "description": {
         "tr": "Etiket · USPS Priority Mail",
         "en": "Label · USPS Priority Mail"
@@ -142,108 +159,90 @@
       "shipmentId": "SHP-20857"
     },
     {
-      "id": "TXN-7628",
+      "id": "TXN-7629",
       "at": {
         "daysAgo": 15,
         "hour": 11,
         "minute": 1
       },
       "type": "label",
-      "amount": -32.32,
-      "balanceAfter": 535.14,
+      "amount": -0.05,
+      "balanceAfter": 626.04,
       "description": {
-        "tr": "Etiket · UPS Ground",
-        "en": "Label · UPS Ground"
+        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
+        "en": "Label · UPS Ground (own account, platform fee)"
       },
       "status": "completed",
       "shipmentId": "SHP-20858"
     },
     {
-      "id": "TXN-7629",
+      "id": "TXN-7630",
       "at": {
         "daysAgo": 15,
         "hour": 13,
         "minute": 25
       },
       "type": "label",
-      "amount": -20.26,
-      "balanceAfter": 514.88,
+      "amount": -0.05,
+      "balanceAfter": 625.99,
       "description": {
-        "tr": "Etiket · FedEx Home Delivery",
-        "en": "Label · FedEx Home Delivery"
+        "tr": "Etiket · UPS 2nd Day Air (kendi hesap, platform ücreti)",
+        "en": "Label · UPS 2nd Day Air (own account, platform fee)"
       },
       "status": "completed",
       "shipmentId": "SHP-20859"
     },
     {
-      "id": "TXN-7630",
+      "id": "TXN-7631",
       "at": {
         "daysAgo": 15,
         "hour": 14,
         "minute": 46
       },
       "type": "label",
-      "amount": -45.2,
-      "balanceAfter": 469.68,
+      "amount": -16.39,
+      "balanceAfter": 609.6,
       "description": {
-        "tr": "Etiket · USPS Priority Mail Express",
-        "en": "Label · USPS Priority Mail Express"
+        "tr": "Etiket · UPS Ground",
+        "en": "Label · UPS Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20860"
     },
     {
-      "id": "TXN-7631",
+      "id": "TXN-7632",
       "at": {
         "daysAgo": 15,
-        "hour": 15,
-        "minute": 36
+        "hour": 14,
+        "minute": 48
       },
       "type": "adjustment",
-      "amount": 0,
-      "balanceAfter": 469.68,
+      "amount": -1.16,
+      "balanceAfter": 608.44,
       "description": {
-        "tr": "Ağırlık düzeltmesi · SHP-20853 (+0 lb)",
-        "en": "Weight adjustment · SHP-20853 (+0 lb)"
+        "tr": "Ağırlık düzeltmesi · SHP-20848 (+0 lb)",
+        "en": "Weight adjustment · SHP-20848 (+0 lb)"
       },
       "status": "completed",
-      "shipmentId": "SHP-20853",
-      "adjustmentId": "ADJ-1014"
+      "shipmentId": "SHP-20848",
+      "adjustmentId": "ADJ-1016"
     },
     {
-      "id": "TXN-7632",
+      "id": "TXN-7633",
       "at": {
         "daysAgo": 14,
         "hour": 9,
         "minute": 1
       },
       "type": "label",
-      "amount": -97.64,
-      "balanceAfter": 372.04,
+      "amount": -86.75,
+      "balanceAfter": 521.69,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
       },
       "status": "completed",
       "shipmentId": "SHP-20861"
-    },
-    {
-      "id": "TXN-7633",
-      "at": {
-        "daysAgo": 14,
-        "hour": 10,
-        "minute": 19
-      },
-      "type": "adjustment",
-      "amount": 0,
-      "balanceAfter": 372.04,
-      "description": {
-        "tr": "Ağırlık düzeltmesi · SHP-20858 (+0 lb)",
-        "en": "Weight adjustment · SHP-20858 (+0 lb)"
-      },
-      "status": "completed",
-      "shipmentId": "SHP-20858",
-      "adjustmentId": "ADJ-1015"
     },
     {
       "id": "TXN-7634",
@@ -253,11 +252,11 @@
         "minute": 45
       },
       "type": "label",
-      "amount": -11.88,
-      "balanceAfter": 360.16,
+      "amount": -1.15,
+      "balanceAfter": 520.54,
       "description": {
-        "tr": "Etiket · USPS Priority Mail",
-        "en": "Label · USPS Priority Mail"
+        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
+        "en": "Label · UPS Ground (own account, platform fee)"
       },
       "status": "completed",
       "shipmentId": "SHP-20862"
@@ -270,8 +269,8 @@
         "minute": 38
       },
       "type": "label",
-      "amount": -81.73,
-      "balanceAfter": 278.43,
+      "amount": -175.04,
+      "balanceAfter": 345.5,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
@@ -287,11 +286,11 @@
         "minute": 32
       },
       "type": "label",
-      "amount": -2.25,
-      "balanceAfter": 276.18,
+      "amount": -22.39,
+      "balanceAfter": 323.11,
       "description": {
-        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
-        "en": "Label · UPS Ground (own account, platform fee)"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20864"
@@ -304,11 +303,11 @@
         "minute": 55
       },
       "type": "label",
-      "amount": -22.51,
-      "balanceAfter": 253.67,
+      "amount": -10.9,
+      "balanceAfter": 312.21,
       "description": {
-        "tr": "Etiket · UPS Ground",
-        "en": "Label · UPS Ground"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20865"
@@ -321,11 +320,11 @@
         "minute": 35
       },
       "type": "label",
-      "amount": -20.82,
-      "balanceAfter": 232.85,
+      "amount": -17.05,
+      "balanceAfter": 295.16,
       "description": {
-        "tr": "Etiket · USPS Priority Mail",
-        "en": "Label · USPS Priority Mail"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20866"
@@ -334,35 +333,35 @@
       "id": "TXN-7639",
       "at": {
         "daysAgo": 13,
-        "hour": 8,
-        "minute": 5
+        "hour": 9,
+        "minute": 17
       },
-      "type": "refund",
-      "amount": 22.51,
-      "balanceAfter": 255.36,
+      "type": "label",
+      "amount": -12.9,
+      "balanceAfter": 282.26,
       "description": {
-        "tr": "İptal iadesi · SHP-20865",
-        "en": "Void refund · SHP-20865"
+        "tr": "Etiket · FedEx Ground",
+        "en": "Label · FedEx Ground"
       },
       "status": "completed",
-      "shipmentId": "SHP-20865"
+      "shipmentId": "SHP-20867"
     },
     {
       "id": "TXN-7640",
       "at": {
         "daysAgo": 13,
         "hour": 9,
-        "minute": 17
+        "minute": 59
       },
-      "type": "label",
-      "amount": -17.05,
-      "balanceAfter": 238.31,
+      "type": "refund",
+      "amount": 10.9,
+      "balanceAfter": 293.16,
       "description": {
-        "tr": "Etiket · FedEx Home Delivery",
-        "en": "Label · FedEx Home Delivery"
+        "tr": "İptal iadesi · SHP-20865",
+        "en": "Void refund · SHP-20865"
       },
       "status": "completed",
-      "shipmentId": "SHP-20867"
+      "shipmentId": "SHP-20865"
     },
     {
       "id": "TXN-7641",
@@ -372,11 +371,11 @@
         "minute": 41
       },
       "type": "label",
-      "amount": -65.79,
-      "balanceAfter": 172.52,
+      "amount": -12.12,
+      "balanceAfter": 281.04,
       "description": {
-        "tr": "Etiket · USPS Priority Mail Express",
-        "en": "Label · USPS Priority Mail Express"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20868"
@@ -385,69 +384,69 @@
       "id": "TXN-7642",
       "at": {
         "daysAgo": 13,
-        "hour": 12,
-        "minute": 42
-      },
-      "type": "topup",
-      "amount": 500,
-      "balanceAfter": 672.52,
-      "description": {
-        "tr": "Otomatik yükleme · Visa •••• 4242",
-        "en": "Auto top up · Visa •••• 4242"
-      },
-      "status": "completed",
-      "method": "auto"
-    },
-    {
-      "id": "TXN-7643",
-      "at": {
-        "daysAgo": 13,
         "hour": 14,
         "minute": 6
       },
       "type": "label",
-      "amount": -16.57,
-      "balanceAfter": 655.95,
+      "amount": -56.57,
+      "balanceAfter": 224.47,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · USPS Priority Mail",
+        "en": "Label · USPS Priority Mail"
       },
       "status": "completed",
       "shipmentId": "SHP-20869"
     },
     {
-      "id": "TXN-7644",
+      "id": "TXN-7643",
       "at": {
         "daysAgo": 13,
         "hour": 17,
         "minute": 43
       },
       "type": "label",
-      "amount": -10.08,
-      "balanceAfter": 645.87,
+      "amount": -18.07,
+      "balanceAfter": 206.4,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20870"
     },
     {
-      "id": "TXN-7645",
+      "id": "TXN-7644",
       "at": {
         "daysAgo": 13,
         "hour": 18,
         "minute": 58
       },
       "type": "label",
-      "amount": -175.04,
-      "balanceAfter": 470.83,
+      "amount": -67.04,
+      "balanceAfter": 139.36,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
       },
       "status": "completed",
       "shipmentId": "SHP-20871"
+    },
+    {
+      "id": "TXN-7645",
+      "at": {
+        "daysAgo": 13,
+        "hour": 18,
+        "minute": 59
+      },
+      "type": "topup",
+      "amount": 500,
+      "balanceAfter": 639.36,
+      "description": {
+        "tr": "Otomatik yükleme · Visa •••• 4242",
+        "en": "Auto top up · Visa •••• 4242"
+      },
+      "status": "completed",
+      "method": "auto"
     },
     {
       "id": "TXN-7646",
@@ -457,8 +456,8 @@
         "minute": 28
       },
       "type": "label",
-      "amount": -61.63,
-      "balanceAfter": 409.2,
+      "amount": -96.54,
+      "balanceAfter": 542.82,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
@@ -474,11 +473,11 @@
         "minute": 38
       },
       "type": "label",
-      "amount": -17.04,
-      "balanceAfter": 392.16,
+      "amount": -37.07,
+      "balanceAfter": 505.75,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · UPS 2nd Day Air",
+        "en": "Label · UPS 2nd Day Air"
       },
       "status": "completed",
       "shipmentId": "SHP-20873"
@@ -491,8 +490,8 @@
         "minute": 33
       },
       "type": "label",
-      "amount": -130.7,
-      "balanceAfter": 261.46,
+      "amount": -65.46,
+      "balanceAfter": 440.29,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
@@ -508,11 +507,11 @@
         "minute": 21
       },
       "type": "label",
-      "amount": -13.02,
-      "balanceAfter": 248.44,
+      "amount": -11.18,
+      "balanceAfter": 429.11,
       "description": {
-        "tr": "Etiket · USPS Priority Mail",
-        "en": "Label · USPS Priority Mail"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20875"
@@ -525,8 +524,8 @@
         "minute": 41
       },
       "type": "label",
-      "amount": -11.14,
-      "balanceAfter": 237.3,
+      "amount": -13.98,
+      "balanceAfter": 415.13,
       "description": {
         "tr": "Etiket · DHL eCommerce Parcel Expedited",
         "en": "Label · DHL eCommerce Parcel Expedited"
@@ -543,7 +542,7 @@
       },
       "type": "label",
       "amount": -13.82,
-      "balanceAfter": 223.48,
+      "balanceAfter": 401.31,
       "description": {
         "tr": "Etiket · DHL eCommerce Parcel Expedited",
         "en": "Label · DHL eCommerce Parcel Expedited"
@@ -559,11 +558,11 @@
         "minute": 5
       },
       "type": "label",
-      "amount": -12.96,
-      "balanceAfter": 210.52,
+      "amount": -0.05,
+      "balanceAfter": 401.26,
       "description": {
-        "tr": "Etiket · USPS Priority Mail",
-        "en": "Label · USPS Priority Mail"
+        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
+        "en": "Label · UPS Ground (own account, platform fee)"
       },
       "status": "completed",
       "shipmentId": "SHP-20878"
@@ -576,11 +575,11 @@
         "minute": 58
       },
       "type": "label",
-      "amount": -13.59,
-      "balanceAfter": 196.93,
+      "amount": -29.81,
+      "balanceAfter": 371.45,
       "description": {
-        "tr": "Etiket · DHL eCommerce Parcel Ground",
-        "en": "Label · DHL eCommerce Parcel Ground"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20879"
@@ -589,166 +588,131 @@
       "id": "TXN-7654",
       "at": {
         "daysAgo": 10,
-        "hour": 17,
-        "minute": 59
-      },
-      "type": "topup",
-      "amount": 500,
-      "balanceAfter": 696.93,
-      "description": {
-        "tr": "Otomatik yükleme · Visa •••• 4242",
-        "en": "Auto top up · Visa •••• 4242"
-      },
-      "status": "completed",
-      "method": "auto"
-    },
-    {
-      "id": "TXN-7655",
-      "at": {
-        "daysAgo": 10,
         "hour": 19,
         "minute": 30
       },
       "type": "label",
-      "amount": -19.14,
-      "balanceAfter": 677.79,
+      "amount": -15.04,
+      "balanceAfter": 356.41,
       "description": {
-        "tr": "Etiket · FedEx Home Delivery",
-        "en": "Label · FedEx Home Delivery"
+        "tr": "Etiket · UPS Ground",
+        "en": "Label · UPS Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20880"
     },
     {
-      "id": "TXN-7656",
+      "id": "TXN-7655",
       "at": {
         "daysAgo": 9,
         "hour": 8,
         "minute": 24
       },
       "type": "label",
-      "amount": -18.56,
-      "balanceAfter": 659.23,
+      "amount": -12.16,
+      "balanceAfter": 344.25,
       "description": {
-        "tr": "Etiket · DHL eCommerce Parcel Expedited",
-        "en": "Label · DHL eCommerce Parcel Expedited"
+        "tr": "Etiket · OnTrac Ground",
+        "en": "Label · OnTrac Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20881"
     },
     {
-      "id": "TXN-7657",
+      "id": "TXN-7656",
       "at": {
         "daysAgo": 9,
         "hour": 8,
         "minute": 33
       },
       "type": "label",
-      "amount": -40.07,
-      "balanceAfter": 619.16,
+      "amount": -19.65,
+      "balanceAfter": 324.6,
       "description": {
-        "tr": "Etiket · FedEx 2Day",
-        "en": "Label · FedEx 2Day"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20882"
     },
     {
-      "id": "TXN-7658",
-      "at": {
-        "daysAgo": 9,
-        "hour": 9,
-        "minute": 54
-      },
-      "type": "adjustment",
-      "amount": -4.2,
-      "balanceAfter": 614.96,
-      "description": {
-        "tr": "Ağırlık düzeltmesi · SHP-20877 (+2 lb)",
-        "en": "Weight adjustment · SHP-20877 (+2 lb)"
-      },
-      "status": "completed",
-      "shipmentId": "SHP-20877",
-      "adjustmentId": "ADJ-1016"
-    },
-    {
-      "id": "TXN-7659",
+      "id": "TXN-7657",
       "at": {
         "daysAgo": 9,
         "hour": 12,
         "minute": 12
       },
       "type": "label",
-      "amount": -18.07,
-      "balanceAfter": 596.89,
+      "amount": -10.09,
+      "balanceAfter": 314.51,
       "description": {
-        "tr": "Etiket · FedEx Home Delivery",
-        "en": "Label · FedEx Home Delivery"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20883"
     },
     {
-      "id": "TXN-7660",
+      "id": "TXN-7658",
       "at": {
         "daysAgo": 9,
         "hour": 13,
         "minute": 27
       },
       "type": "label",
-      "amount": -0.05,
-      "balanceAfter": 596.84,
+      "amount": -19.22,
+      "balanceAfter": 295.29,
       "description": {
-        "tr": "Etiket · UPS 2nd Day Air (kendi hesap, platform ücreti)",
-        "en": "Label · UPS 2nd Day Air (own account, platform fee)"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20884"
     },
     {
-      "id": "TXN-7661",
+      "id": "TXN-7659",
       "at": {
         "daysAgo": 9,
         "hour": 14,
         "minute": 17
       },
       "type": "label",
-      "amount": -35.71,
-      "balanceAfter": 561.13,
+      "amount": -25.15,
+      "balanceAfter": 270.14,
       "description": {
-        "tr": "Etiket · DHL eCommerce Parcel Ground",
-        "en": "Label · DHL eCommerce Parcel Ground"
+        "tr": "Etiket · UPS Ground",
+        "en": "Label · UPS Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20885"
     },
     {
-      "id": "TXN-7662",
+      "id": "TXN-7660",
       "at": {
         "daysAgo": 9,
         "hour": 18,
         "minute": 38
       },
       "type": "label",
-      "amount": -26.17,
-      "balanceAfter": 534.96,
+      "amount": -0.05,
+      "balanceAfter": 270.09,
       "description": {
-        "tr": "Etiket · USPS Priority Mail",
-        "en": "Label · USPS Priority Mail"
+        "tr": "Etiket · UPS 2nd Day Air (kendi hesap, platform ücreti)",
+        "en": "Label · UPS 2nd Day Air (own account, platform fee)"
       },
       "status": "completed",
       "shipmentId": "SHP-20886"
     },
     {
-      "id": "TXN-7663",
+      "id": "TXN-7661",
       "at": {
         "daysAgo": 8,
-        "hour": 6,
-        "minute": 1
+        "hour": 5,
+        "minute": 59
       },
       "type": "refund",
-      "amount": 26.17,
-      "balanceAfter": 561.13,
+      "amount": 0.05,
+      "balanceAfter": 270.14,
       "description": {
         "tr": "İptal iadesi · SHP-20886",
         "en": "Void refund · SHP-20886"
@@ -757,49 +721,67 @@
       "shipmentId": "SHP-20886"
     },
     {
-      "id": "TXN-7664",
+      "id": "TXN-7662",
       "at": {
         "daysAgo": 8,
         "hour": 8,
         "minute": 22
       },
       "type": "label",
-      "amount": -15.6,
-      "balanceAfter": 545.53,
+      "amount": -9.79,
+      "balanceAfter": 260.35,
       "description": {
-        "tr": "Etiket · OnTrac Ground",
-        "en": "Label · OnTrac Ground"
+        "tr": "Etiket · DHL eCommerce Parcel Ground",
+        "en": "Label · DHL eCommerce Parcel Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20887"
     },
     {
-      "id": "TXN-7665",
+      "id": "TXN-7663",
       "at": {
         "daysAgo": 8,
         "hour": 10,
         "minute": 34
       },
       "type": "label",
-      "amount": -0.05,
-      "balanceAfter": 545.48,
+      "amount": -17.05,
+      "balanceAfter": 243.3,
       "description": {
-        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
-        "en": "Label · UPS Ground (own account, platform fee)"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20888"
     },
     {
-      "id": "TXN-7666",
+      "id": "TXN-7664",
+      "at": {
+        "daysAgo": 8,
+        "hour": 10,
+        "minute": 55
+      },
+      "type": "adjustment",
+      "amount": -4.2,
+      "balanceAfter": 239.1,
+      "description": {
+        "tr": "Ağırlık düzeltmesi · SHP-20877 (+2 lb)",
+        "en": "Weight adjustment · SHP-20877 (+2 lb)"
+      },
+      "status": "completed",
+      "shipmentId": "SHP-20877",
+      "adjustmentId": "ADJ-1017"
+    },
+    {
+      "id": "TXN-7665",
       "at": {
         "daysAgo": 8,
         "hour": 12,
         "minute": 41
       },
       "type": "label",
-      "amount": -11.88,
-      "balanceAfter": 533.6,
+      "amount": -28.18,
+      "balanceAfter": 210.92,
       "description": {
         "tr": "Etiket · USPS Priority Mail",
         "en": "Label · USPS Priority Mail"
@@ -808,21 +790,38 @@
       "shipmentId": "SHP-20889"
     },
     {
-      "id": "TXN-7667",
+      "id": "TXN-7666",
       "at": {
         "daysAgo": 8,
         "hour": 13,
         "minute": 19
       },
       "type": "label",
-      "amount": -25.33,
-      "balanceAfter": 508.27,
+      "amount": -23.26,
+      "balanceAfter": 187.66,
       "description": {
-        "tr": "Etiket · UPS 3 Day Select",
-        "en": "Label · UPS 3 Day Select"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20890"
+    },
+    {
+      "id": "TXN-7667",
+      "at": {
+        "daysAgo": 8,
+        "hour": 13,
+        "minute": 20
+      },
+      "type": "topup",
+      "amount": 500,
+      "balanceAfter": 687.66,
+      "description": {
+        "tr": "Otomatik yükleme · Visa •••• 4242",
+        "en": "Auto top up · Visa •••• 4242"
+      },
+      "status": "completed",
+      "method": "auto"
     },
     {
       "id": "TXN-7668",
@@ -832,11 +831,11 @@
         "minute": 8
       },
       "type": "label",
-      "amount": -9.79,
-      "balanceAfter": 498.48,
+      "amount": -24.88,
+      "balanceAfter": 662.78,
       "description": {
-        "tr": "Etiket · DHL eCommerce Parcel Ground",
-        "en": "Label · DHL eCommerce Parcel Ground"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20891"
@@ -849,11 +848,11 @@
         "minute": 53
       },
       "type": "label",
-      "amount": -14.76,
-      "balanceAfter": 483.72,
+      "amount": -21.85,
+      "balanceAfter": 640.93,
       "description": {
-        "tr": "Etiket · USPS Priority Mail",
-        "en": "Label · USPS Priority Mail"
+        "tr": "Etiket · OnTrac Ground",
+        "en": "Label · OnTrac Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20892"
@@ -866,11 +865,11 @@
         "minute": 3
       },
       "type": "label",
-      "amount": -19.22,
-      "balanceAfter": 464.5,
+      "amount": -13.43,
+      "balanceAfter": 627.5,
       "description": {
-        "tr": "Etiket · FedEx Home Delivery",
-        "en": "Label · FedEx Home Delivery"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20893"
@@ -883,8 +882,8 @@
         "minute": 8
       },
       "type": "label",
-      "amount": -23.28,
-      "balanceAfter": 441.22,
+      "amount": -39.36,
+      "balanceAfter": 588.14,
       "description": {
         "tr": "Etiket · USPS Ground Advantage",
         "en": "Label · USPS Ground Advantage"
@@ -900,11 +899,11 @@
         "minute": 11
       },
       "type": "label",
-      "amount": -9.34,
-      "balanceAfter": 431.88,
+      "amount": -19.13,
+      "balanceAfter": 569.01,
       "description": {
-        "tr": "Etiket · DHL eCommerce Parcel Ground",
-        "en": "Label · DHL eCommerce Parcel Ground"
+        "tr": "Etiket · LSO Ground",
+        "en": "Label · LSO Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20895"
@@ -917,11 +916,11 @@
         "minute": 41
       },
       "type": "label",
-      "amount": -15.72,
-      "balanceAfter": 416.16,
+      "amount": -23.23,
+      "balanceAfter": 545.78,
       "description": {
-        "tr": "Etiket · FedEx Ground",
-        "en": "Label · FedEx Ground"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20896"
@@ -934,11 +933,11 @@
         "minute": 12
       },
       "type": "label",
-      "amount": -17.67,
-      "balanceAfter": 398.49,
+      "amount": -19.13,
+      "balanceAfter": 526.65,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · DHL eCommerce Parcel Expedited",
+        "en": "Label · DHL eCommerce Parcel Expedited"
       },
       "status": "completed",
       "shipmentId": "SHP-20897"
@@ -948,29 +947,11 @@
       "at": {
         "daysAgo": 6,
         "hour": 15,
-        "minute": 25
-      },
-      "type": "adjustment",
-      "amount": -3.57,
-      "balanceAfter": 394.92,
-      "description": {
-        "tr": "Ağırlık düzeltmesi · SHP-20889 (+2 lb)",
-        "en": "Weight adjustment · SHP-20889 (+2 lb)"
-      },
-      "status": "completed",
-      "shipmentId": "SHP-20889",
-      "adjustmentId": "ADJ-1018"
-    },
-    {
-      "id": "TXN-7676",
-      "at": {
-        "daysAgo": 6,
-        "hour": 15,
         "minute": 34
       },
       "type": "label",
-      "amount": -83.31,
-      "balanceAfter": 311.61,
+      "amount": -153.58,
+      "balanceAfter": 373.07,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
@@ -979,38 +960,56 @@
       "shipmentId": "SHP-20898"
     },
     {
-      "id": "TXN-7677",
+      "id": "TXN-7676",
       "at": {
         "daysAgo": 5,
         "hour": 9,
         "minute": 53
       },
       "type": "label",
-      "amount": -12.25,
-      "balanceAfter": 299.36,
+      "amount": -19,
+      "balanceAfter": 354.07,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · UPS Ground",
+        "en": "Label · UPS Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20899"
     },
     {
-      "id": "TXN-7678",
+      "id": "TXN-7677",
       "at": {
         "daysAgo": 5,
         "hour": 10,
         "minute": 29
       },
       "type": "label",
-      "amount": -67.04,
-      "balanceAfter": 232.32,
+      "amount": -134.3,
+      "balanceAfter": 219.77,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
       },
       "status": "completed",
       "shipmentId": "SHP-20900"
+    },
+    {
+      "id": "TXN-7678",
+      "at": {
+        "daysAgo": 5,
+        "hour": 10,
+        "minute": 37
+      },
+      "type": "adjustment",
+      "amount": -0.84,
+      "balanceAfter": 218.93,
+      "description": {
+        "tr": "Ağırlık düzeltmesi · SHP-20893 (+0 lb)",
+        "en": "Weight adjustment · SHP-20893 (+0 lb)"
+      },
+      "status": "completed",
+      "shipmentId": "SHP-20893",
+      "adjustmentId": "ADJ-1018"
     },
     {
       "id": "TXN-7679",
@@ -1020,8 +1019,8 @@
         "minute": 49
       },
       "type": "label",
-      "amount": -83.31,
-      "balanceAfter": 149.01,
+      "amount": -67.04,
+      "balanceAfter": 151.89,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
@@ -1038,7 +1037,7 @@
       },
       "type": "topup",
       "amount": 500,
-      "balanceAfter": 649.01,
+      "balanceAfter": 651.89,
       "description": {
         "tr": "Otomatik yükleme · Visa •••• 4242",
         "en": "Auto top up · Visa •••• 4242"
@@ -1054,8 +1053,8 @@
         "minute": 18
       },
       "type": "label",
-      "amount": -135.4,
-      "balanceAfter": 513.61,
+      "amount": -56.2,
+      "balanceAfter": 595.69,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
@@ -1071,11 +1070,11 @@
         "minute": 54
       },
       "type": "label",
-      "amount": -25.33,
-      "balanceAfter": 488.28,
+      "amount": -11.88,
+      "balanceAfter": 583.81,
       "description": {
-        "tr": "Etiket · UPS 3 Day Select",
-        "en": "Label · UPS 3 Day Select"
+        "tr": "Etiket · USPS Priority Mail",
+        "en": "Label · USPS Priority Mail"
       },
       "status": "completed",
       "shipmentId": "SHP-20903"
@@ -1089,7 +1088,7 @@
       },
       "type": "topup",
       "amount": 1500,
-      "balanceAfter": 1988.28,
+      "balanceAfter": 2083.81,
       "description": {
         "tr": "Bakiye yükleme · Visa •••• 4242",
         "en": "Top up · Visa •••• 4242"
@@ -1105,11 +1104,11 @@
         "minute": 25
       },
       "type": "label",
-      "amount": -0.05,
-      "balanceAfter": 1988.23,
+      "amount": -22.39,
+      "balanceAfter": 2061.42,
       "description": {
-        "tr": "Etiket · UPS 2nd Day Air (kendi hesap, platform ücreti)",
-        "en": "Label · UPS 2nd Day Air (own account, platform fee)"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20904"
@@ -1122,11 +1121,11 @@
         "minute": 30
       },
       "type": "label",
-      "amount": -14.1,
-      "balanceAfter": 1974.13,
+      "amount": -28.69,
+      "balanceAfter": 2032.73,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · UPS Ground",
+        "en": "Label · UPS Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20905"
@@ -1139,11 +1138,11 @@
         "minute": 11
       },
       "type": "label",
-      "amount": -10.97,
-      "balanceAfter": 1963.16,
+      "amount": -17.72,
+      "balanceAfter": 2015.01,
       "description": {
-        "tr": "Etiket · DHL eCommerce Parcel Ground",
-        "en": "Label · DHL eCommerce Parcel Ground"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20906"
@@ -1156,11 +1155,11 @@
         "minute": 49
       },
       "type": "label",
-      "amount": -11.14,
-      "balanceAfter": 1952.02,
+      "amount": -47.38,
+      "balanceAfter": 1967.63,
       "description": {
-        "tr": "Etiket · DHL eCommerce Parcel Expedited",
-        "en": "Label · DHL eCommerce Parcel Expedited"
+        "tr": "Etiket · FedEx 2Day",
+        "en": "Label · FedEx 2Day"
       },
       "status": "completed",
       "shipmentId": "SHP-20907"
@@ -1173,8 +1172,8 @@
         "minute": 39
       },
       "type": "label",
-      "amount": -133.2,
-      "balanceAfter": 1818.82,
+      "amount": -76.7,
+      "balanceAfter": 1890.93,
       "description": {
         "tr": "Etiket · DHL Express Worldwide",
         "en": "Label · DHL Express Worldwide"
@@ -1190,11 +1189,11 @@
         "minute": 52
       },
       "type": "label",
-      "amount": -45.2,
-      "balanceAfter": 1773.62,
+      "amount": -13.74,
+      "balanceAfter": 1877.19,
       "description": {
-        "tr": "Etiket · USPS Priority Mail Express",
-        "en": "Label · USPS Priority Mail Express"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20909"
@@ -1208,7 +1207,7 @@
       },
       "type": "plan_fee",
       "amount": -199,
-      "balanceAfter": 1574.62,
+      "balanceAfter": 1678.19,
       "description": {
         "tr": "Aylık plan ücreti · Kurumsal",
         "en": "Monthly plan fee · Enterprise"
@@ -1223,11 +1222,11 @@
         "minute": 14
       },
       "type": "label",
-      "amount": -34.3,
-      "balanceAfter": 1540.32,
+      "amount": -17.75,
+      "balanceAfter": 1660.44,
       "description": {
-        "tr": "Etiket · FedEx Home Delivery",
-        "en": "Label · FedEx Home Delivery"
+        "tr": "Etiket · USPS Priority Mail",
+        "en": "Label · USPS Priority Mail"
       },
       "status": "completed",
       "shipmentId": "SHP-20910"
@@ -1240,11 +1239,11 @@
         "minute": 44
       },
       "type": "label",
-      "amount": -27.94,
-      "balanceAfter": 1512.38,
+      "amount": -12.01,
+      "balanceAfter": 1648.43,
       "description": {
-        "tr": "Etiket · FedEx Home Delivery",
-        "en": "Label · FedEx Home Delivery"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20911"
@@ -1257,11 +1256,11 @@
         "minute": 58
       },
       "type": "label",
-      "amount": -19.13,
-      "balanceAfter": 1493.25,
+      "amount": -39.23,
+      "balanceAfter": 1609.2,
       "description": {
-        "tr": "Etiket · LSO Ground",
-        "en": "Label · LSO Ground"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20912"
@@ -1274,11 +1273,11 @@
         "minute": 59
       },
       "type": "label",
-      "amount": -2.25,
-      "balanceAfter": 1491,
+      "amount": -25.98,
+      "balanceAfter": 1583.22,
       "description": {
-        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
-        "en": "Label · UPS Ground (own account, platform fee)"
+        "tr": "Etiket · USPS Priority Mail",
+        "en": "Label · USPS Priority Mail"
       },
       "status": "completed",
       "shipmentId": "SHP-20913"
@@ -1291,11 +1290,11 @@
         "minute": 37
       },
       "type": "label",
-      "amount": -0.05,
-      "balanceAfter": 1490.95,
+      "amount": -26.84,
+      "balanceAfter": 1556.38,
       "description": {
-        "tr": "Etiket · UPS 2nd Day Air (kendi hesap, platform ücreti)",
-        "en": "Label · UPS 2nd Day Air (own account, platform fee)"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20914"
@@ -1308,11 +1307,11 @@
         "minute": 19
       },
       "type": "label",
-      "amount": -17.88,
-      "balanceAfter": 1473.07,
+      "amount": -27.94,
+      "balanceAfter": 1528.44,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · FedEx Home Delivery",
+        "en": "Label · FedEx Home Delivery"
       },
       "status": "completed",
       "shipmentId": "SHP-20915"
@@ -1325,11 +1324,11 @@
         "minute": 49
       },
       "type": "label",
-      "amount": -2.25,
-      "balanceAfter": 1470.82,
+      "amount": -0.05,
+      "balanceAfter": 1528.39,
       "description": {
-        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
-        "en": "Label · UPS Ground (own account, platform fee)"
+        "tr": "Etiket · UPS 3 Day Select (kendi hesap, platform ücreti)",
+        "en": "Label · UPS 3 Day Select (own account, platform fee)"
       },
       "status": "completed",
       "shipmentId": "SHP-20916"
@@ -1342,11 +1341,11 @@
         "minute": 31
       },
       "type": "label",
-      "amount": -14.1,
-      "balanceAfter": 1456.72,
+      "amount": -41.85,
+      "balanceAfter": 1486.54,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · FedEx 2Day",
+        "en": "Label · FedEx 2Day"
       },
       "status": "completed",
       "shipmentId": "SHP-20917"
@@ -1359,11 +1358,11 @@
         "minute": 28
       },
       "type": "label",
-      "amount": -8.56,
-      "balanceAfter": 1448.16,
+      "amount": -35.46,
+      "balanceAfter": 1451.08,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · UPS Ground",
+        "en": "Label · UPS Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20918"
@@ -1376,11 +1375,11 @@
         "minute": 28
       },
       "type": "label",
-      "amount": -22.17,
-      "balanceAfter": 1425.99,
+      "amount": -13.66,
+      "balanceAfter": 1437.42,
       "description": {
-        "tr": "Etiket · UPS Ground",
-        "en": "Label · UPS Ground"
+        "tr": "Etiket · USPS Priority Mail",
+        "en": "Label · USPS Priority Mail"
       },
       "status": "completed",
       "shipmentId": "SHP-20919"
@@ -1393,11 +1392,11 @@
         "minute": 40
       },
       "type": "label",
-      "amount": -10.91,
-      "balanceAfter": 1415.08,
+      "amount": -10.97,
+      "balanceAfter": 1426.45,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · DHL eCommerce Parcel Ground",
+        "en": "Label · DHL eCommerce Parcel Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20920"
@@ -1410,11 +1409,11 @@
         "minute": 52
       },
       "type": "label",
-      "amount": -13.43,
-      "balanceAfter": 1401.65,
+      "amount": -25.9,
+      "balanceAfter": 1400.55,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · UPS Ground",
+        "en": "Label · UPS Ground"
       },
       "status": "completed",
       "shipmentId": "SHP-20921"
@@ -1427,11 +1426,11 @@
         "minute": 58
       },
       "type": "label",
-      "amount": -12.12,
-      "balanceAfter": 1389.53,
+      "amount": -0.05,
+      "balanceAfter": 1400.5,
       "description": {
-        "tr": "Etiket · USPS Ground Advantage",
-        "en": "Label · USPS Ground Advantage"
+        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
+        "en": "Label · UPS Ground (own account, platform fee)"
       },
       "status": "completed",
       "shipmentId": "SHP-20922"
@@ -1444,11 +1443,11 @@
         "minute": 10
       },
       "type": "label",
-      "amount": -0.05,
+      "amount": -11.02,
       "balanceAfter": 1389.48,
       "description": {
-        "tr": "Etiket · UPS Ground (kendi hesap, platform ücreti)",
-        "en": "Label · UPS Ground (own account, platform fee)"
+        "tr": "Etiket · USPS Ground Advantage",
+        "en": "Label · USPS Ground Advantage"
       },
       "status": "completed",
       "shipmentId": "SHP-20923"

@@ -2174,10 +2174,15 @@ out('api_keys', [
     { store: 'amazon', op: 'order_pull', detail: L('Amazon: SP-API erişim belirteci süresi doldu (401)', 'Amazon: SP-API access token expired (401)') },
     { store: 'etsy', op: 'status_update', detail: L('Etsy: sipariş kaydı bulunamadı (404), durum güncellenemedi', 'Etsy: receipt not found (404), status not updated') },
   ]
-  errs.forEach((e, k) => logs.push({ at: atDay(k === 0 ? 0 : k, k === 0 ? 7 : 15, 20 + k), result: 'error', retryable: true, attempts: 1, ...e }))
+  // Errors stay in the sync log history but are already resolved by a retry 10 minutes later,
+  // so the demo opens with every store healthy (no red error boxes on the store cards).
+  errs.forEach((e, k) => {
+    const at = atDay(k === 0 ? 0 : k, k === 0 ? 7 : 15, 20 + k)
+    logs.push({ at, result: 'error', retryable: true, attempts: 2, resolvedAt: addMin(at, 10), ...e })
+  })
   logs.sort((a, b) => a.at - b.at)
   assert(logs.length === 80, `sync logs must be 80, got ${logs.length}`)
-  out('sync_logs', logs.map((l, k) => ({ id: `SYN-${pad(k + 1, 4)}`, ...l, at: relOf(l.at) })))
+  out('sync_logs', logs.map((l, k) => ({ id: `SYN-${pad(k + 1, 4)}`, ...l, at: relOf(l.at), ...(l.resolvedAt ? { resolvedAt: relOf(l.resolvedAt) } : {}) })))
 }
 
 // ===========================================================================

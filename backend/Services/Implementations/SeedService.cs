@@ -15,7 +15,7 @@ namespace KargoPazar.Services.Implementations;
 /// </summary>
 public class SeedService : ISeedService
 {
-    public const string DefaultSeedVersion = "2026.11.2";
+    public const string DefaultSeedVersion = "2026.12.1";
     public const string DefaultPassword = "Demo123!";
     public const string DefaultTimeZone = "Europe/Istanbul";
     private const string ResourcePrefix = "KargoPazar.Seed.";
@@ -111,7 +111,8 @@ public class SeedService : ISeedService
         await RotateLeakedPasswordsAsync(ct);
         if (await DemoUserExistsAsync(ct) && (_adminPassword is null || await PlatformAdminExistsAsync(ct))
             && (_workspacePassword is null || await WorkspaceAccountExistsAsync(ct))
-            && !await WorkspaceOriginPointsMissingAsync(ct) && !await WorkspaceProductsMissingAsync(ct) && !NeedsReseed(await StoredSeedVersionAsync(ct))) return;
+            && !await WorkspaceOriginPointsMissingAsync(ct) && !await WorkspaceProductsMissingAsync(ct) && !NeedsReseed(await StoredSeedVersionAsync(ct))
+            && !await DemoDatesStaleAsync(ct)) return;
         await SeedLock.WaitAsync(ct);
         try
         {
@@ -128,6 +129,13 @@ public class SeedService : ISeedService
                 if (NeedsReseed(stored))
                 {
                     _logger.LogInformation("Seed version changed ({Stored} -> {Version}): reseeding demo data", stored ?? "none", SeedVersion);
+                    await ReseedAsync(null, ct);
+                }
+                else if (await DemoDatesStaleAsync(ct))
+                {
+                    // Seed dates are relative ("2 days ago"); loaded on an earlier day they drift into the
+                    // past, so the shared demo data is reloaded against today once per local day.
+                    _logger.LogInformation("Demo data was resolved on an earlier day: reseeding so its dates follow today");
                     await ReseedAsync(null, ct);
                 }
             }
@@ -197,6 +205,31 @@ public class SeedService : ISeedService
     {
         if (string.Equals(stored, SeedVersion, StringComparison.Ordinal)) return false;
         if (stored is not null && Version.TryParse(stored, out var s) && Version.TryParse(SeedVersion, out var c) && s > c) return false;
+        return true;
+    }
+
+    // Local date (Seed:TimeZone) on which the stored demo data was last confirmed current, so the
+    // per-request check reads the database at most once per day per process.
+    private static DateOnly _datesFreshOn;
+
+    /// <summary>
+    /// True when the shared demo data was seeded on an earlier local day than today. Only when the
+    /// stored seed is exactly this instance's version: an older instance still running during a
+    /// rolling deploy must not reload its own older seed over the newer one.
+    /// </summary>
+    private async Task<bool> DemoDatesStaleAsync(CancellationToken ct)
+    {
+        var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(DateTimeOffset.UtcNow, _tz).DateTime);
+        if (_datesFreshOn == today) return false;
+        if (!string.Equals(await StoredSeedVersionAsync(ct), SeedVersion, StringComparison.Ordinal)) return false;
+        var seededAt = await _db.AppMeta.AsNoTracking().Where(m => m.Name == StateStore.MetaSeededAt).Select(m => m.Value).FirstOrDefaultAsync(ct);
+        if (seededAt is not null && DateTimeOffset.TryParse(seededAt, System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.AssumeUniversal, out var at)
+            && DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(at, _tz).DateTime) >= today)
+        {
+            _datesFreshOn = today;
+            return false;
+        }
         return true;
     }
 

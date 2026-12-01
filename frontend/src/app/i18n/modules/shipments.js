@@ -115,7 +115,7 @@ export default {
       },
       tabs: { all: 'Tümü', label_created: 'Etiket oluşturuldu', in_transit: 'Yolda', out_for_delivery: 'Dağıtımda', delivered: 'Teslim edildi', exception: 'İstisna', voided: 'İptal', drafts: 'Taslaklar' },
       filters: {
-        carrier: 'Taşıyıcı', service: 'Servis', hub: 'Çıkış merkezi', account: 'Hesap türü', platform: 'Platform tarifesi', own: 'Kendi hesabım',
+        carrier: 'Taşıyıcı', service: 'Servis', hub: 'Çıkış merkezi', istanbul: 'İstanbul (IST)', account: 'Hesap türü', platform: 'Platform tarifesi', own: 'Kendi hesabım',
         aiPick: 'AI önerisiyle', adjustment: 'Ağırlık düzeltmesi', hasAdjustment: 'Düzeltme var', noAdjustment: 'Düzeltme yok',
       },
       cols: { id: 'ID', created: 'Oluşturma', recipient: 'Alıcı', carrier: 'Taşıyıcı / servis', tracking: 'Takip no', hub: 'Merkez', eta: 'ETA', amount: 'Tutar' },
@@ -291,7 +291,7 @@ export default {
       },
       tabs: { all: 'All', label_created: 'Label created', in_transit: 'In transit', out_for_delivery: 'Out for delivery', delivered: 'Delivered', exception: 'Exception', voided: 'Voided', drafts: 'Drafts' },
       filters: {
-        carrier: 'Carrier', service: 'Service', hub: 'Origin hub', account: 'Account type', platform: 'Platform rate', own: 'My own account',
+        carrier: 'Carrier', service: 'Service', hub: 'Origin hub', istanbul: 'Istanbul (IST)', account: 'Account type', platform: 'Platform rate', own: 'My own account',
         aiPick: 'AI pick', adjustment: 'Weight adjustment', hasAdjustment: 'Has adjustment', noAdjustment: 'No adjustment',
       },
       cols: { id: 'ID', created: 'Created', recipient: 'Recipient', carrier: 'Carrier / service', tracking: 'Tracking no', hub: 'Hub', eta: 'ETA', amount: 'Amount' },

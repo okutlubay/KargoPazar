@@ -56,12 +56,17 @@ watch(() => route.query.tab, v => { if (TAB_KEYS.includes(v) && v !== tab.value)
 const search = ref(typeof route.query.q === 'string' ? route.query.q : '')
 const emptyFilters = () => ({ carrier: [], service: [], hub: [], account: null, aiPick: null, adjustment: null })
 const filters = ref(emptyFilters())
+// Origin shown in the list: parcels sent straight from Türkiye (DHL Express DDP, or a TR origin point)
+// leave from Istanbul; `hub` on those is only the US gateway region used for zoning.
+const ORIGIN_IST = 'IST'
+const originOf = s => (s.flow === 'direct' || String(s.hub ?? '').startsWith('IST')) ? ORIGIN_IST : s.hub
+const originLabel = h => h === ORIGIN_IST ? t('shipments.filters.istanbul') : h
 const range = ref(null)
 const chips = computed(() => {
   const count = key => { const m = new Map(); for (const s of shipments.value) { const v = key(s); if (v != null) m.set(v, (m.get(v) ?? 0) + 1) }; return m }
   const car = count(s => s.carrier)
   const svc = count(s => `${s.carrier}|${s.service}`)
-  const hub = count(s => s.hub)
+  const hub = count(originOf)
   const selCarriers = filters.value.carrier ?? []
   const svcOptions = [...svc.keys()]
     .filter(k => !selCarriers.length || selCarriers.includes(k.split('|')[0]))
@@ -73,7 +78,7 @@ const chips = computed(() => {
   return [
     { key: 'carrier', label: t('shipments.filters.carrier'), icon: 'truck', options: [...car.keys()].sort().map(c => ({ value: c, label: carrierName(c), count: car.get(c) })) },
     { key: 'service', label: t('shipments.filters.service'), icon: 'layers', options: svcOptions },
-    { key: 'hub', label: t('shipments.filters.hub'), icon: 'warehouse', options: [...hub.keys()].sort().map(h => ({ value: h, label: h, count: hub.get(h) })) },
+    { key: 'hub', label: t('shipments.filters.hub'), icon: 'warehouse', options: [...hub.keys()].sort((a, b) => (b === ORIGIN_IST) - (a === ORIGIN_IST) || a.localeCompare(b)).map(h => ({ value: h, label: originLabel(h), count: hub.get(h) })) },
     { key: 'account', label: t('shipments.filters.account'), icon: 'key', multiple: false, options: [{ value: 'platform', label: t('shipments.filters.platform'), count: shipments.value.length - own }, { value: 'own', label: t('shipments.filters.own'), count: own }] },
     { key: 'aiPick', label: t('shipments.filters.aiPick'), icon: 'spark', multiple: false, options: [{ value: 'yes', label: t('common.yes'), count: ai }, { value: 'no', label: t('common.no'), count: shipments.value.length - ai }] },
     { key: 'adjustment', label: t('shipments.filters.adjustment'), icon: 'scale', multiple: false, options: [{ value: 'yes', label: t('shipments.filters.hasAdjustment'), count: adj }, { value: 'no', label: t('shipments.filters.noAdjustment'), count: shipments.value.length - adj }] },
@@ -94,7 +99,7 @@ const rows = computed(() => {
     if (tab.value !== 'all' && tab.value !== 'drafts' && s.status !== tab.value) return false
     if (f.carrier?.length && !f.carrier.includes(s.carrier)) return false
     if (f.service?.length && !f.service.includes(`${s.carrier}|${s.service}`)) return false
-    if (f.hub?.length && !f.hub.includes(s.hub)) return false
+    if (f.hub?.length && !f.hub.includes(originOf(s))) return false
     if (f.account === 'own' && !String(s.account).startsWith('own:')) return false
     if (f.account === 'platform' && String(s.account).startsWith('own:')) return false
     if (f.aiPick === 'yes' && !s.aiPick?.chosen) return false
@@ -114,7 +119,7 @@ const columns = computed(() => [
   { key: 'recipient', label: t('shipments.cols.recipient'), sortable: true, value: r => r.to?.name },
   { key: 'carrier', label: t('shipments.cols.carrier'), sortable: true, value: r => `${carrierName(r.carrier)} ${serviceName(r.carrier, r.service)}` },
   { key: 'trackingNo', label: t('shipments.cols.tracking'), hideBelow: 'lg' },
-  { key: 'hub', label: t('shipments.cols.hub'), sortable: true, hideBelow: 'lg' },
+  { key: 'hub', label: t('shipments.cols.hub'), sortable: true, hideBelow: 'lg', value: originOf },
   { key: 'status', label: t('common.status'), sortable: true },
   { key: 'eta', label: t('shipments.cols.eta'), sortable: true, hideBelow: 'md', sortValue: r => r.deliveredAt ?? r.eta ?? '' },
   { key: 'total', label: t('shipments.cols.amount'), sortable: true, align: 'right', sortValue: r => r.total ?? r.walletCharge ?? 0 },
@@ -172,7 +177,7 @@ function exportCsv(list) {
   const head = ['id', 'created_at', 'order_id', 'recipient', 'city', 'state', 'zip', 'carrier', 'service', 'tracking_no', 'hub', 'status', 'eta', 'delivered_at', 'amount_usd', 'ai_pick', 'adjustment_id']
   const lines = [head.join(',')]
   for (const s of list) {
-    lines.push([s.id, s.createdAt, s.orderId ?? '', s.to?.name, s.to?.city, s.to?.state, s.to?.zip, carrierName(s.carrier), serviceName(s.carrier, s.service), s.trackingNo, s.hub, s.status, s.eta ?? '', s.deliveredAt ?? '', (s.total ?? s.walletCharge ?? 0).toFixed(2), s.aiPick?.chosen ? 'yes' : 'no', s.reweighAdjustmentId ?? ''].map(csvCell).join(','))
+    lines.push([s.id, s.createdAt, s.orderId ?? '', s.to?.name, s.to?.city, s.to?.state, s.to?.zip, carrierName(s.carrier), serviceName(s.carrier, s.service), s.trackingNo, originOf(s), s.status, s.eta ?? '', s.deliveredAt ?? '', (s.total ?? s.walletCharge ?? 0).toFixed(2), s.aiPick?.chosen ? 'yes' : 'no', s.reweighAdjustmentId ?? ''].map(csvCell).join(','))
   }
   downloadText(`shipments_${new Date().toISOString().slice(0, 10)}.csv`, lines.join('\n'))
   toast.success(t('shipments.list.exported', { n: list.length }))
@@ -230,6 +235,8 @@ onMounted(async () => {
   if (tab.value === 'drafts') p.push(loadDrafts())
   else loadDrafts(true).finally(() => { draftsLoading.value = false })
   await Promise.all(p)
+  // Istanbul is the default origin filter, unless the page was opened to show specific shipments.
+  if (!route.query.q && !route.query.open && !route.query.highlight && !hasFilters.value && shipments.value.some(s => originOf(s) === ORIGIN_IST)) filters.value = { ...filters.value, hub: [ORIGIN_IST] }
   if (typeof route.query.open === 'string') drawerId.value = route.query.open
   if (typeof route.query.highlight === 'string') {
     highlight.value = route.query.highlight.split(',')

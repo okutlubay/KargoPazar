@@ -95,13 +95,13 @@ Her faz sonunda ilgili maddeler buraya kopyalanır ve doğrulanarak işaretlenir
 Doğrulama yöntemi: `npm run build`, `npm run seed` doğrulamaları, `dotnet build`, round-trip testleri ve seed verisi üzerinde Node ile motor testleri. Bu tur yerel veritabanı olmadığı için tarayıcıda tıklanarak gezilmedi; işaretsiz maddeler canlı ortamda elle tur atılarak işaretlenecek.
 
 ### 1. Demo müşterisi: Türkiye'den ABD'ye satan Türk şirketi
-- [x] `user.json`: unvan Anadolu Ev ve El Sanatları Tic. Ltd. Şti. (kısa ad Anatolia Home & Craft), Kâğıthane/İstanbul merkez adresi, +90 telefon, 10 haneli VKN ve vergi dairesi.
-- [x] ABD gönderen adresleri "Anatolia Home & Craft c/o KargoPazar NJ01" ve LA01.
-- [x] Ekip: Elif Aydın, Burak Şahin, Selin Koç, Deniz Yılmaz; eski ABD'li isimler seed'de yok.
+- [x] `user.json`: unvan Örnek Ev Tekstili Demo Ltd. Şti. (kısa ad Örnek Ev Tekstili), Kâğıthane/İstanbul merkez adresi, +90 telefon, 10 haneli VKN ve vergi dairesi.
+- [x] ABD gönderen adresleri "Örnek Ev Tekstili c/o KargoPazar NJ01" ve LA01.
+- [x] Hesap sahibi Ayşe Yılmaz; ekip: Mehmet Kaya (yönetici), Fatma Demir (operasyon), Hasan Çelik (finans), Zeynep Arslan (salt okunur). ABD'li alıcı isimleri de Türkçe; eski ABD'li isimler seed'de yok.
 - [x] Tercihler tr / TRY / metric; arayüzde kg/cm, yanında lb/in.
 - [x] Tüm ürünler TR menşeli, HS kodu dolu veya öneri bekliyor; merkez bazında stok adetleri.
 - [x] Stok akışı (çoğunluk) ve doğrudan akış (~%15) seed'de; stoktan çıkan gönderilerde `firstMileRef`.
-- [x] TR ilk mil gönderileri CUS-001'e, UK gönderileri pilot müşteri CUS-010 (Cotswold Candle Co.) kaydına ait.
+- [x] TR ilk mil gönderileri CUS-001'e, UK gönderileri pilot müşteri CUS-010 (Demo Candle Co.) kaydına ait.
 - [x] Genel Bakış "ABD stok durumu" kartı ve stok tükenme önerisi; buton ilk mil gönderisini ürünlerle açar.
 - [x] Kurulum sihirbazı, plan önerisi, landing konumlandırması ve hesaplayıcı varsayılanı "Türkiye (ilk mil)".
 - [x] Seed sürümü 2026.10.3; backend açılışta sürüm farkında yeniden seed yükler. Cüzdan toplamı 1.248,60 kontrolü geçiyor.

@@ -2,7 +2,7 @@
 
 Danışman ve Teknopark sunumu için akış. Parantez içindeki numaralar Ar-Ge iş paketi kalemleridir (Yönetim > Ar-Ge İş Paketleri).
 
-**Hikaye:** demo müşterisi Anadolu Ev ve El Sanatları Tic. Ltd. Şti. (Anatolia Home & Craft), İstanbul'dan Etsy, Shopify, Amazon ve eBay üzerinden ABD'li alıcılara satış yapan bir Türk şirketidir. Ürünler toplu ilk mil gönderileriyle NJ01/LA01 merkezlerine stoklanır, siparişler buradan son mil etiketiyle çıkar; bir kısmı Türkiye'den doğrudan alıcıya gider.
+**Hikaye:** demo müşterisi Örnek Ev Tekstili Demo Ltd. Şti. (hesap sahibi Ayşe Yılmaz), İstanbul'dan Etsy, Shopify, Amazon ve eBay üzerinden ABD'li alıcılara satış yapan bir Türk şirketidir. Ürünler toplu ilk mil gönderileriyle NJ01/LA01 merkezlerine stoklanır, siparişler buradan son mil etiketiyle çıkar; bir kısmı Türkiye'den doğrudan alıcıya gider.
 
 **Hazırlık:** temiz tarayıcı profili veya Ayarlar > Demo Verisi > "Demo verisini sıfırla". Adres: `https://www.kargopazar.com/`. Para birimi varsayılanı TRY.
 
@@ -21,8 +21,8 @@ Danışman ve Teknopark sunumu için akış. Parantez içindeki numaralar Ar-Ge 
 13. **Gümrük** (#21): kenar çubuğunda Gümrük > **Gümrük Bilgi Merkezi**: ürün başlığı (`handmade ceramic mug`) veya HS kodu + ülke + değer ile landed cost, ülke kuralları, son beyanlar, bu ay ödenen vergi. HS Kodu Önerisi: test aracına `handwoven wool kilim pillow case 16x16` yazın; ilk öneri 5702.42. "Farklı kod seç" ile 6304.92, "Modeli yeniden eğit", aynı başlıkta 6304.92 üste çıkar; kartta "Gümrük bilgisini gör". Bir stoktan çıkan gönderinin detayında **Gümrük** sekmesi: beyan özeti, zaman çizelgesi, tahmini ve kesinleşen vergi, ürünü ABD'ye getiren ilk mil gönderisinin gümrük kaydına link. Gümrük Belgeleri: CN22/CN23 ve ticari fatura PDF'i.
 14. **Entegrasyon Testleri** (#17, #4): Birleşik Krallık setini çalıştırın (canlı log), geçmiş koşudaki başarısız senaryolar ve düzeltme notları, "Test raporunu indir (PDF)".
 15. **Yönetim** (#15, #11, #23, #6): platform yöneticisi (`admin`) ile girişte görünür. Taşıyıcılar > Yeni taşıyıcı > "Örnek veriyle doldur" (Veho) > Bağlantıyı test et > Etkinleştir. Tarife Kartları: platform markup'ı. Ülke Yapılandırması: ABD de minimis "Askıda / Uygulanıyor" ayarı; Kanada'yı yeni pazar olarak ekleyin. Sistem Durumu.
-16. **Ekip ve kurallar** (#22): kullanıcı menüsü > Rol olarak görüntüle > Finans (Selin Koç; kilitli butonlar, üst şerit). Ayarlar > Gönderi Kuralları: sigorta ve imza kuralını "Test et".
+16. **Ekip ve kurallar** (#22): kullanıcı menüsü > Rol olarak görüntüle > Finans (Hasan Çelik; kilitli butonlar, üst şerit). Ayarlar > Gönderi Kuralları: sigorta ve imza kuralını "Test et".
 17. **Cüzdan ve para birimi** (#13): üst çubukta TRY/USD/EUR/GBP. Cüzdan > Bakiye yükle: ₺2.500 / ₺5.000 / ₺10.000 / ₺25.000; hareket satırında iki para birimi. Hesap dökümü PDF'inde hizmet sağlayıcı (Fenece) ve müşteri blokları. Ayarlar > Birimler: kur tablosu; Ayarlar > Hakkında.
 18. **API** (#2): API ve Webhook'lar > API Konsolu, `/v1/rates` gönderin; İstek log'unda panel işlemleri de görünür.
-19. **Kayıt sihirbazı** (#13): çıkış yapmadan `/app/#/signup`; e-posta kodu `246810`, kurulum soruları (Türkiye'den ABD'ye satış, stok/doğrudan akış) ve plan önerisi.
+19. **Kurulum sihirbazı** (#13): kullanıcı menüsü > "Kurulum sihirbazını yeniden başlat" (kendi kendine kayıt kapalı; `/signup` landing'deki erken erişim formuna gider). Kurulum soruları (Türkiye'den ABD'ye satış, stok/doğrudan akış) ve plan önerisi.
 20. **Sunum sonrası:** Ayarlar > Demo Verisi > "Demo verisini sıfırla".

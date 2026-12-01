@@ -5,7 +5,6 @@
 //   logout() -> flushes pending changes, clears token and in-memory state
 //   changePassword(current, next) -> { ok }   POST /api/auth/change-password (WRONG_PASSWORD, WEAK_PASSWORD)
 //   verifyPassword(password) -> true | ApiError WRONG_PASSWORD   (re-authentication for sensitive actions)
-//   loginDemo() -> { username, name }  signs into the shared demo account (signup / onboarding flow)
 import { request, ApiError, sleep } from './client.js'
 import { http } from './http.js'
 import { db } from '../store/db.js'
@@ -15,7 +14,6 @@ import { audit } from '../store/events.js'
 const LOCK_KEY = 'kpz_demo:loginLock'
 const MAX_ATTEMPTS = 5
 const LOCK_MS = 30_000
-export const DEMO_CREDENTIALS = { identifier: 'demo', password: 'Demo123!' }
 
 function lockState() {
   try { return JSON.parse(sessionStorage.getItem(LOCK_KEY)) ?? { fails: 0, until: 0 } } catch { return { fails: 0, until: 0 } }
@@ -66,12 +64,6 @@ export function login(identifier, password, remember) {
       throw e
     }
   }, { minMs: 150, maxMs: 300 })
-}
-
-/** Sign into the shared demo account (signup never creates a company, spec 5.2). */
-export async function loginDemo() {
-  if (session.token && db.ready) return { username: session.username, name: db.doc('user')?.name }
-  return serverLogin(DEMO_CREDENTIALS.identifier, DEMO_CREDENTIALS.password, false)
 }
 
 export async function logout() {

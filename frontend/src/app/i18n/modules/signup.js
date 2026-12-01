@@ -1,49 +1,7 @@
-// Signup (5.2), e-mail verification and the 6 step setup wizard.
-const trTerms = {
-  title: 'Kullanım şartları', updated: 'Son güncelleme: 1 Ekim 2026 · Demo metni', accept: 'Okudum, kabul ediyorum',
-  s1: { h: '1. Hizmetin kapsamı', p: 'KargoPazar; Türkiye\'den ABD\'ye satış yapan e-ticaret satıcıları için ilk mil taşıma, ABD gümrüğü, merkez stoğu ve çok taşıyıcılı gönderi, etiket, takip ve gümrük hizmetleri sunan bir yazılım platformudur. Taşıma hizmeti anlaşmalı taşıyıcılar tarafından verilir.' },
-  s2: { h: '2. Hesap ve güvenlik', p: 'Hesap bilgilerinizin doğruluğundan ve şifrenizin gizliliğinden siz sorumlusunuz. Ekip üyelerine verilen roller ve yetkiler hesap sahibinin sorumluluğundadır.' },
-  s3: { h: '3. Ön ödemeli cüzdan', p: 'Etiket ücretleri, ağırlık/boyut düzeltmeleri ve plan ücretleri cüzdan bakiyesinden düşülür. Otomatik yükleme açıksa kayıtlı kartınızdan belirlediğiniz tutar çekilir.' },
-  s4: { h: '4. Beyan ve gümrük', p: 'Paket ağırlığı, ölçüleri, içerik ve değer beyanı gönderici sorumluluğundadır. Operasyon merkezlerinde yapılan ölçümler faturalamada esas alınır; itiraz süresi 30 gündür.' },
-  s5: { h: '5. Veri işleme', p: 'Alıcı adresleri yalnızca gönderi, adres doğrulama ve takip amaçlarıyla işlenir. Yapay zeka modelleri anonimleştirilmiş gönderi verisiyle eğitilir.' },
-  s6: { h: '6. Demo ortamı', p: 'Bu ortam demo verisiyle çalışır. Kayıt akışı gerçek bir hesap oluşturmaz, e-posta gönderilmez ve kart çekimi yapılmaz.' },
-}
-const enTerms = {
-  title: 'Terms of service', updated: 'Last updated: October 1, 2026 · Demo text', accept: 'I have read and accept',
-  s1: { h: '1. Scope of service', p: 'KargoPazar is a software platform that offers first-mile freight, US customs, hub inventory and multi carrier shipping, labels and tracking for e-commerce sellers in Türkiye selling to the US. Transportation is provided by contracted carriers.' },
-  s2: { h: '2. Account and security', p: 'You are responsible for the accuracy of your account details and for keeping your password secret. Roles and permissions given to team members are the account owner\'s responsibility.' },
-  s3: { h: '3. Prepaid wallet', p: 'Label fees, weight or dimension adjustments and plan fees are deducted from the wallet balance. When auto top-up is on, the amount you set is charged to your saved card.' },
-  s4: { h: '4. Declarations and customs', p: 'Package weight, dimensions, contents and declared value are the shipper\'s responsibility. Measurements taken at our hubs are used for billing; the dispute window is 30 days.' },
-  s5: { h: '5. Data processing', p: 'Recipient addresses are processed only for shipping, address validation and tracking. AI models are trained on anonymized shipment data.' },
-  s6: { h: '6. Demo environment', p: 'This environment runs on demo data. The signup flow does not create a real account, no e-mail is sent and no card is charged.' },
-}
-
+// Store connect modal and the 6 step setup wizard (self-serve signup was removed; /signup goes to the landing form).
 export default {
   tr: {
     signup: {
-      title: 'Ücretsiz hesap oluşturun',
-      sub: 'Türkiye\'den ABD\'ye satış yapan e-ticaret satıcıları için: birkaç dakikada kurulum, ilk gönderinizi bugün planlayın.',
-      fields: { name: 'Ad Soyad', email: 'İş e-postası', emailHint: 'Doğrulama kodunu bu adrese göndereceğiz.', company: 'Şirket adı', password: 'Şifre' },
-      showPassword: 'Şifreyi göster', hidePassword: 'Şifreyi gizle',
-      strength: { hint: 'En az 8 karakter, büyük harf, rakam ve sembol', weak: 'Zayıf şifre', fair: 'Orta güçte şifre', strong: 'Güçlü şifre' },
-      checks: { length: '8+ karakter', upper: 'Büyük harf', digit: 'Rakam', symbol: 'Sembol' },
-      errors: {
-        weak: 'Şifre 8+ karakter, büyük harf, rakam ve sembol içermeli', terms: 'Devam etmek için kullanım şartlarını kabul edin',
-        taken: 'Bu e-posta zaten kayıtlı. Giriş yapmayı deneyin.', required: 'Bu alan zorunlu', email: 'Geçerli bir e-posta girin',
-        min_length: 'En az 3 karakter girin',
-      },
-      termsPrefix: '', termsLink: 'Kullanım şartlarını', termsSuffix: ' okudum ve kabul ediyorum',
-      submit: 'Hesap oluştur',
-      demoNote: 'Demo ortamı: kayıt gerçek bir şirket oluşturmaz. Kurulum sonunda demo hesabıyla devam edersiniz ve cevaplarınız Plan ekranına kaydedilir.',
-      haveAccount: 'Zaten hesabınız var mı?', login: 'Giriş yapın',
-      verify: {
-        title: 'E-postanızı doğrulayın', sub: '{email} adresine 6 haneli bir kod gönderdik.', code: 'Doğrulama kodu',
-        submit: 'Doğrula ve devam et', demoLabel: 'Demo notu', demoCode: 'Kod: 246810', fill: 'Kodu doldur',
-        changeEmail: 'E-postayı değiştir', resend: 'Kodu yeniden gönder', resendIn: 'Yeniden gönder ({n} sn)',
-        incomplete: '6 haneli kodu girin', invalid: 'Kod hatalı. Lütfen tekrar deneyin.', success: 'E-posta doğrulandı',
-        resent: 'Yeni kod {email} adresine gönderildi (demo: 246810)',
-      },
-      terms: trTerms,
       connect: {
         title: '{name} bağla', s1: 'Mağaza', s2: 'Yetkilendirme', s3: 'Senkron',
         infoSub: 'Mağaza bilgileri', shopUrl: 'Mağaza adresi (*.myshopify.com)', siteUrl: 'Site adresi (https://...)',
@@ -128,29 +86,6 @@ export default {
   },
   en: {
     signup: {
-      title: 'Create your free account',
-      sub: 'For e-commerce sellers in Türkiye selling to the US: set up in minutes, plan your first shipment today.',
-      fields: { name: 'Full name', email: 'Work e-mail', emailHint: 'We will send the verification code to this address.', company: 'Company name', password: 'Password' },
-      showPassword: 'Show password', hidePassword: 'Hide password',
-      strength: { hint: 'At least 8 characters, an uppercase letter, a digit and a symbol', weak: 'Weak password', fair: 'Fair password', strong: 'Strong password' },
-      checks: { length: '8+ characters', upper: 'Uppercase letter', digit: 'Digit', symbol: 'Symbol' },
-      errors: {
-        weak: 'Use 8+ characters with an uppercase letter, a digit and a symbol', terms: 'Accept the terms of service to continue',
-        taken: 'This e-mail is already registered. Try signing in.', required: 'This field is required', email: 'Enter a valid e-mail',
-        min_length: 'Enter at least 3 characters',
-      },
-      termsPrefix: 'I have read and accept the ', termsLink: 'terms of service', termsSuffix: '',
-      submit: 'Create account',
-      demoNote: 'Demo environment: signing up does not create a real company. At the end of setup you continue on the demo account and your answers are saved to the Plan screen.',
-      haveAccount: 'Already have an account?', login: 'Sign in',
-      verify: {
-        title: 'Verify your e-mail', sub: 'We sent a 6 digit code to {email}.', code: 'Verification code',
-        submit: 'Verify and continue', demoLabel: 'Demo note', demoCode: 'Code: 246810', fill: 'Fill in code',
-        changeEmail: 'Change e-mail', resend: 'Resend code', resendIn: 'Resend ({n} s)',
-        incomplete: 'Enter the 6 digit code', invalid: 'Wrong code. Please try again.', success: 'E-mail verified',
-        resent: 'A new code was sent to {email} (demo: 246810)',
-      },
-      terms: enTerms,
       connect: {
         title: 'Connect {name}', s1: 'Store', s2: 'Authorization', s3: 'Sync',
         infoSub: 'Store details', shopUrl: 'Store address (*.myshopify.com)', siteUrl: 'Site address (https://...)',

@@ -2491,7 +2491,9 @@ function serialize(data) {
   return JSON.stringify(data, null, 2) + '\n'
 }
 mkdirSync(OUT, { recursive: true })
-for (const f of readdirSync(OUT)) if (f.endsWith('.json')) unlinkSync(path.join(OUT, f))
+// Removes stale generated files; hand-maintained seed files that this script does not write are kept.
+const HAND_MAINTAINED = new Set(['origin_points.json'])
+for (const f of readdirSync(OUT)) if (f.endsWith('.json') && !HAND_MAINTAINED.has(f)) unlinkSync(path.join(OUT, f))
 let bytes = 0
 for (const name of Object.keys(files).sort()) {
   const text = serialize(files[name])

@@ -1,6 +1,5 @@
 using System.Globalization;
 using System.Net;
-using System.Net.Http.Json;
 using System.Net.Mail;
 using System.Text;
 using System.Xml.Linq;
@@ -11,22 +10,18 @@ namespace KargoPazar.Services.Implementations;
 /// <summary>
 /// E-mails the team when a landing contact request arrives, so no request goes unnoticed.
 /// SMTP settings (e.g. Amazon SES SMTP): Smtp:Host, Smtp:Port (587), Smtp:Username, Smtp:Password,
-/// Smtp:From; recipients: Leads:NotifyTo (comma separated). Without SMTP credentials each recipient
-/// gets the request through FormSubmit (formsubmit.co, no account; its first e-mail to an address is an
-/// activation link that must be clicked once). The address stays on the server, never in the browser.
+/// Smtp:From; recipients: Leads:NotifyTo (comma separated). Without them it only logs.
 /// Sending never fails or delays the request: it runs in the background.
 /// </summary>
 public class LeadNotifier
 {
     private readonly IConfiguration _config;
     private readonly ILogger<LeadNotifier> _logger;
-    private readonly IHttpClientFactory _http;
 
-    public LeadNotifier(IConfiguration config, ILogger<LeadNotifier> logger, IHttpClientFactory http)
+    public LeadNotifier(IConfiguration config, ILogger<LeadNotifier> logger)
     {
         _config = config;
         _logger = logger;
-        _http = http;
     }
 
     public void Notify(Lead lead, string? topic)
@@ -34,15 +29,9 @@ public class LeadNotifier
         var host = _config["Smtp:Host"];
         var to = _config["Leads:NotifyTo"];
         var from = _config["Smtp:From"];
-        if (string.IsNullOrWhiteSpace(to))
+        if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(to) || string.IsNullOrWhiteSpace(from) || string.IsNullOrWhiteSpace(_config["Smtp:Username"]))
         {
-            _logger.LogWarning("New lead {LeadId} ({Topic}) but no lead e-mail recipient is configured (Leads:NotifyTo)", lead.Id, topic);
-            return;
-        }
-        if (string.IsNullOrWhiteSpace(host) || string.IsNullOrWhiteSpace(from) || string.IsNullOrWhiteSpace(_config["Smtp:Username"]))
-        {
-            foreach (var addr in to.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-                _ = Task.Run(() => SendViaFormSubmitAsync(addr, lead, topic));
+            _logger.LogWarning("New lead {LeadId} ({Topic}) but lead e-mail notification is not configured (Smtp:Host, Smtp:Username, Smtp:From, Leads:NotifyTo)", lead.Id, topic);
             return;
         }
         _ = Task.Run(async () =>
@@ -76,43 +65,6 @@ public class LeadNotifier
                 _logger.LogError(ex, "Lead {LeadId} notification e-mail failed", lead.Id);
             }
         });
-    }
-    private async Task SendViaFormSubmitAsync(string to, Lead lead, string? topic)
-    {
-        try
-        {
-            var client = _http.CreateClient();
-            client.Timeout = TimeSpan.FromSeconds(15);
-            using var req = new HttpRequestMessage(HttpMethod.Post, $"https://formsubmit.co/ajax/{Uri.EscapeDataString(to)}")
-            {
-                Content = JsonContent.Create(new Dictionary<string, string>
-                {
-                    ["_subject"] = $"[KargoPazar] Yeni talep #{lead.Id}: {topic ?? "iletişim"} – {lead.Name}",
-                    ["_template"] = "table",
-                    ["_captcha"] = "false",
-                    ["Talep no"] = lead.Id.ToString(CultureInfo.InvariantCulture),
-                    ["Konu"] = topic ?? "-",
-                    ["Ad"] = lead.Name,
-                    ["email"] = lead.Email,
-                    ["Şirket"] = lead.Company ?? "-",
-                    ["Telefon"] = lead.Phone ?? "-",
-                    ["Mesaj"] = lead.Message ?? "",
-                })
-            };
-            req.Headers.Accept.ParseAdd("application/json");
-            // FormSubmit only accepts requests that come from a web page.
-            var site = _config["Leads:SiteUrl"] ?? "https://www.kargopazar.com/";
-            req.Headers.Referrer = new Uri(site);
-            req.Headers.TryAddWithoutValidation("Origin", site.TrimEnd('/'));
-            using var res = await client.SendAsync(req);
-            var body = await res.Content.ReadAsStringAsync();
-            if (!res.IsSuccessStatusCode || !(body.Contains("\"success\":\"true\"", StringComparison.Ordinal) || body.Contains("\"success\":true", StringComparison.Ordinal)))
-                _logger.LogError("Lead {LeadId} FormSubmit e-mail failed: {Status} {Body}", lead.Id, (int)res.StatusCode, body.Length > 300 ? body[..300] : body);
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Lead {LeadId} FormSubmit e-mail failed", lead.Id);
-        }
     }
 }
 

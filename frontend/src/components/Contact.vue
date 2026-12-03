@@ -3,7 +3,7 @@ import { ref, reactive, computed, inject, nextTick, onMounted, onUnmounted } fro
 import { useI18n } from '../i18n.js'
 import Icon from './Icon.vue'
 import SectionHeader from './SectionHeader.vue'
-import { createLead } from '../shared/publicApi.js'
+import { createLead, emailLead } from '../shared/publicApi.js'
 import { PLATFORM_COMPANY as CO } from '../shared/company.js'
 
 const { t, lang, f } = useI18n()
@@ -70,7 +70,10 @@ async function submit() {
   }
   sending.value = true
   try {
-    const res = await createLead(lead)
+    // Saved in the panel (Admin > Leads) and e-mailed via Web3Forms; either one succeeding is enough.
+    const [saved, mailed] = await Promise.allSettled([createLead(lead), emailLead(lead)])
+    if (saved.status === 'rejected' && mailed.status === 'rejected') throw saved.reason
+    const res = saved.status === 'fulfilled' ? saved.value : null
     const id = res && res.id != null ? res.id : null
     if (alive) sent.value = { ...lead, id: id == null ? '-' : typeof id === 'number' ? `LEAD-${id}` : String(id) }
   } catch {
